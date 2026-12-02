@@ -1,6 +1,6 @@
 import { knownConsentRows } from "@/lib/ads/ad-consent";
 import { syncProfileName } from "@/lib/player/profile-name";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, BarChart3, Camera, Check, ChevronRight, Moon, Globe, ShieldCheck, Trash2, User, Vibrate } from "lucide-react";
 import { AppVersion } from "@/components/AppVersion";
@@ -26,13 +26,16 @@ export const Route = createFileRoute("/settings")({
   component: SettingsPage,
 });
 
-// Layout ported from Yatzy's SettingsPage (sections, cards, rows, toggle).
-function Section({ title, children }: { title: string; children: ReactNode }) {
+// Settings reuse the statistics page's centered headings and teal/gold surfaces.
+function Section({ title, icon, children }: { title: string; icon: ReactNode; children: ReactNode }) {
   return (
-    <div className="space-y-1.5">
-      <p className="select-none px-2 text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground/80">{title}</p>
+    <section className="space-y-2">
+      <div className="flex items-center justify-center gap-1.5 px-2">
+        <span className="shrink-0 text-gold">{icon}</span>
+        <h2 className="select-none text-center text-[11px] font-bold uppercase tracking-normal text-muted-foreground/80">{title}</h2>
+      </div>
       <div className="space-y-1.5">{children}</div>
-    </div>
+    </section>
   );
 }
 function Card({ children }: { children: ReactNode }) {
@@ -40,7 +43,7 @@ function Card({ children }: { children: ReactNode }) {
 }
 function ToggleRow({ icon, label, description, value, onChange }: { icon: ReactNode; label: string; description?: string; value: boolean; onChange: (v: boolean) => void }) {
   return (
-    <button type="button" role="switch" aria-checked={value} className={rowCls} onClick={() => onChange(!value)}>
+    <Button variant="ghost" type="button" role="switch" aria-checked={value} className={rowCls} onClick={() => onChange(!value)}>
       {icon}
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium">{label}</p>
@@ -49,14 +52,13 @@ function ToggleRow({ icon, label, description, value, onChange }: { icon: ReactN
       <span className={`relative h-6 w-10 shrink-0 rounded-full transition-colors ${value ? "bg-primary" : "border border-border bg-secondary"}`}>
         <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-foreground shadow transition-all ${value ? "left-[18px]" : "left-0.5"}`} />
       </span>
-    </button>
+    </Button>
   );
 }
-const rowCls = "flex min-h-11 w-full items-center gap-3 px-3 py-2.5 text-left transition-colors active:bg-secondary/60";
+const rowCls = "flex h-auto min-h-12 w-full items-center justify-start gap-3 whitespace-normal rounded-none px-3 py-3 text-left text-foreground transition-colors hover:bg-secondary/80 hover:text-foreground active:bg-secondary/60";
 
 function SettingsPage() {
   const { t, lang } = useTranslation();
-  const navigate = useNavigate();
   const [s, setS] = useState<Settings | null>(null);
   const [editingName, setEditingName] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
@@ -107,28 +109,28 @@ function SettingsPage() {
 
   return (
     <main className="app-screen">
-      <div className="mx-auto mt-3 max-w-sm space-y-4">
-        <div className="flex items-center gap-3">
-          <button onClick={() => navigate({ to: "/" })} aria-label={t("back")} className="-ml-2 rounded-xl p-2.5 transition-colors active:bg-secondary/80">
-            <ArrowLeft className="h-5 w-5 text-muted-foreground" />
-          </button>
-          <h1 className="font-display text-2xl font-bold">{t("settingsTitle")}</h1>
-        </div>
+      <div className="home-stack !gap-5">
+        <header className="relative flex min-h-11 items-center justify-center">
+          <Button asChild variant="ghost" className="absolute left-0 h-auto min-h-9 gap-1 rounded-full border border-border/60 bg-secondary/70 px-2.5 py-1.5 text-xs font-semibold text-secondary-foreground hover:border-gold/60 hover:bg-secondary/70 hover:text-gold">
+            <Link to="/" aria-label={t("back")}><ArrowLeft size={14} /> {t("back")}</Link>
+          </Button>
+          <h1 className="brand-title w-full px-[76px] text-center text-xl leading-tight tracking-normal min-[390px]:text-2xl [overflow-wrap:anywhere]">{t("settingsTitle")}</h1>
+        </header>
 
         <div className="space-y-1.5">
-          <div className="flex items-center gap-3 rounded-2xl border border-border/40 bg-secondary/50 p-3">
-            <button
+          <div className="flex items-center gap-4 border-b border-border/40 px-2 pb-4 pt-1">
+            <Button variant="ghost"
               type="button"
               onClick={() => fileRef.current?.click()}
               aria-label={t("changeAvatar")}
               disabled={busy}
-              className="group relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-primary/30 to-primary/10 ring-2 ring-primary/30 ring-offset-2 ring-offset-background transition active:scale-95 disabled:opacity-60"
+              className="group relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-primary/30 to-primary/10 p-0 ring-2 ring-primary/30 ring-offset-2 ring-offset-background transition active:scale-95 disabled:opacity-60 [&_svg]:size-6"
             >
               {avatar ? <img src={avatar} alt="" className="h-full w-full object-cover" /> : <User className="h-6 w-6 text-primary/70" />}
-              <span className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100 group-active:opacity-100">
-                <Camera className="h-6 w-6 text-white" />
+              <span className="absolute inset-0 flex items-center justify-center bg-background/60 opacity-0 transition-opacity group-hover:opacity-100 group-active:opacity-100">
+                <Camera className="h-6 w-6 text-foreground" />
               </span>
-            </button>
+            </Button>
             <input ref={fileRef} type="file" accept="image/*" aria-label={t("changeAvatar")} className="hidden" onChange={pick} />
             <div className="min-w-0 flex-1">
               <p className="truncate font-display text-sm font-bold">{s.name}</p>
@@ -138,10 +140,10 @@ function SettingsPage() {
                   {t("changeAvatar")}
                 </Button>
                 {avatar && (
-                  <button type="button" onClick={removePicture} disabled={busy}
+                  <Button variant="ghost" type="button" onClick={removePicture} disabled={busy}
                     className="min-h-9 rounded-full bg-destructive/10 px-2.5 py-1.5 text-xs font-semibold text-destructive transition-colors active:bg-destructive/20 disabled:opacity-60">
                     {t("removeAvatar")}
-                  </button>
+                  </Button>
                 )}
               </div>
             </div>
@@ -155,25 +157,25 @@ function SettingsPage() {
                   onChange={(e) => update({ name: e.target.value })}
                   onKeyDown={(e) => e.key === "Enter" && finishName()}
                   onBlur={finishName}
-                  className="flex-1 border-b border-primary/40 bg-transparent py-1 text-sm font-medium transition-colors focus:border-primary focus:outline-none"
+                  className="min-w-0 flex-1 border-b border-primary/40 bg-transparent py-1 text-sm font-medium transition-colors focus:border-primary focus:outline-none"
                 />
-                <button onClick={finishName} aria-label="OK" className="rounded-lg bg-primary/15 p-1.5 active:bg-primary/25">
+                <Button variant="ghost" onClick={finishName} aria-label="OK" className="rounded-lg bg-primary/15 p-1.5 active:bg-primary/25">
                   <Check className="h-4 w-4 text-primary" />
-                </button>
+                </Button>
               </div>
             ) : (
-              <button className={rowCls} onClick={() => setEditingName(true)}>
+              <Button variant="ghost" className={rowCls} onClick={() => setEditingName(true)}>
                 <User className="h-4 w-4 text-muted-foreground" />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium">{t("yourName")}</p>
                   <p className="truncate text-xs text-muted-foreground">{s.name}</p>
                 </div>
-              </button>
+              </Button>
             )}
           </Card>
         </div>
 
-        <Section title={t("gameHelp")}>
+        <Section title={t("gameHelp")} icon={<Moon size={14} />}>
           <Card>
             <ToggleRow icon={<Moon className="h-4 w-4 shrink-0 text-primary" />} label={t("darkBoard")} description={t("darkBoardDesc")} value={s.darkBoard} onChange={(v) => update({ darkBoard: v })} />
             <div className="border-t border-border/40" />
@@ -181,21 +183,21 @@ function SettingsPage() {
           </Card>
         </Section>
 
-        <Section title={t("languageLabel")}>
+        <Section title={t("languageLabel")} icon={<Globe size={14} />}>
           <Card>
-            <button className={rowCls} aria-expanded={langOpen} onClick={() => setLangOpen((o) => !o)}>
+            <Button variant="ghost" className={rowCls} aria-expanded={langOpen} onClick={() => setLangOpen((o) => !o)}>
               <Globe className="h-4 w-4 shrink-0 text-muted-foreground" />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium">{t("languageLabel")}</p>
                 <p className="truncate text-xs text-muted-foreground">{current?.flag} {current?.label}</p>
               </div>
               <ChevronRight className={`h-4 w-4 text-muted-foreground transition-transform ${langOpen ? "rotate-90" : ""}`} />
-            </button>
+            </Button>
             {langOpen && (
               <div className="max-h-72 overflow-y-auto overscroll-contain border-t border-border/40">
                 {LANGUAGES.map((l, i) => (
-                  <button key={l.code} onClick={() => { setLanguage(l.code); reportAppEvent("language_changed", { language: l.code }); }}
-                    className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors active:bg-secondary/60 ${i > 0 ? "border-t border-border/40" : ""}`}>
+                  <Button variant="ghost" key={l.code} onClick={() => { setLanguage(l.code); reportAppEvent("language_changed", { language: l.code }); }}
+                    className={`flex h-auto min-h-12 w-full items-center justify-start gap-3 whitespace-normal rounded-none px-4 py-3 text-left transition-colors hover:bg-secondary/80 hover:text-foreground active:bg-secondary/60 ${i > 0 ? "border-t border-border/40" : ""}`}>
                     <span className="text-xl leading-none">{l.flag}</span>
                     <span className="flex-1 text-sm font-medium">{l.label}</span>
                     {l.code === lang && (
@@ -203,46 +205,48 @@ function SettingsPage() {
                         <Check className="h-3.5 w-3.5 text-primary-foreground" strokeWidth={3} />
                       </span>
                     )}
-                  </button>
+                  </Button>
                 ))}
               </div>
             )}
           </Card>
         </Section>
 
-        <Section title={t("stats")}>
+        <Section title={t("stats")} icon={<BarChart3 size={14} />}>
           <Card>
-            <Link to="/stats" className={rowCls}>
+            <Button asChild variant="ghost" className={rowCls}>
+            <Link to="/stats">
               <BarChart3 className="h-4 w-4 text-primary" />
               <span className="flex-1 text-sm font-medium">{t("statsTitle")}</span>
               <ChevronRight className="h-4 w-4 text-muted-foreground" />
             </Link>
+            </Button>
           </Card>
         </Section>
 
-        <Section title={t("adPrivacy")}>
+        <Section title={t("adPrivacy")} icon={<ShieldCheck size={14} />}>
           <Card>
-            <button type="button" className={rowCls} aria-expanded={adsOpen} onClick={() => setAdsOpen((o) => !o)}>
+            <Button variant="ghost" type="button" className={rowCls} aria-expanded={adsOpen} onClick={() => setAdsOpen((o) => !o)}>
               <ShieldCheck className="h-4 w-4 shrink-0 text-primary" />
               <span className="flex-1 text-sm font-medium">{t("adPrivacy")}</span>
               <ChevronRight className={`h-4 w-4 text-muted-foreground transition-transform ${adsOpen ? "rotate-90" : ""}`} />
-            </button>
+            </Button>
             {adsOpen && <p className="border-t border-border/40 px-3 py-3 text-sm text-muted-foreground">{t("adsOffInfo")}</p>}
           </Card>
           <AdChoices />
         </Section>
 
         <Card>
-          <button type="button" className={`${rowCls} active:bg-destructive/10`} onClick={doResetStats}>
+          <Button variant="ghost" type="button" className={`${rowCls} active:bg-destructive/10`} onClick={doResetStats}>
             <Trash2 className="h-4 w-4 shrink-0 text-destructive" />
             <span className="text-sm font-medium text-destructive">{t("resetStats")}</span>
-          </button>
+          </Button>
         </Card>
         <Card>
-          <button type="button" className={`${rowCls} active:bg-destructive/10`} onClick={() => setDeleteOpen(true)}>
+          <Button variant="ghost" type="button" className={`${rowCls} active:bg-destructive/10`} onClick={() => setDeleteOpen(true)}>
             <Trash2 className="h-4 w-4 shrink-0 text-destructive" />
             <span className="text-sm font-medium text-destructive">{t("deleteData")}</span>
-          </button>
+          </Button>
         </Card>
         <AppVersion />
         <DeletePlayerDataDialog open={deleteOpen} onClose={() => setDeleteOpen(false)} />
@@ -278,11 +282,11 @@ function AdChoices() {
           <div key={k} className="flex justify-between gap-3"><dt className="text-muted-foreground">{rowLabel[k]}</dt><dd className="font-semibold">{label[v]}</dd></div>
         ))}
       </dl>}
-      <button type="button" disabled={busy} className={`${rowCls} ${rows.length > 0 ? "border-t" : ""} border-border/40 disabled:opacity-60`} onClick={() => { void change(); }}>
+      <Button variant="ghost" type="button" disabled={busy} className={`${rowCls} ${rows.length > 0 ? "border-t" : ""} border-border/40 disabled:opacity-60`} onClick={() => { void change(); }}>
         <ShieldCheck className="h-4 w-4 shrink-0 text-primary" />
         <span className="flex-1 text-sm font-medium">{t("adPrivacyChange")}</span>
         <ChevronRight className="h-4 w-4 text-muted-foreground" />
-      </button>
+      </Button>
     </Card>
   );
 }
