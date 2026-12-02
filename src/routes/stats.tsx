@@ -40,8 +40,10 @@ function StatsPage() {
   return (
     <main className="app-screen">
       <div className="home-stack">
-        <Link to="/" className="mb-2 flex items-center gap-1 text-sm text-muted-foreground"><ArrowLeft size={16} /> {t("back")}</Link>
-        <h1 className="brand-title mb-3 text-3xl">{t("statsTitle")}</h1>
+        <div className="relative mb-3 flex items-center justify-center">
+          <Link to="/" className="absolute left-0 flex items-center gap-1.5 rounded-full border border-border/60 bg-secondary/70 px-3 py-1.5 text-xs font-semibold text-secondary-foreground transition-colors hover:border-gold/60 hover:text-gold"><ArrowLeft size={14} /> {t("back")}</Link>
+          <h1 className="brand-title w-full px-16 text-center text-3xl">{t("statsTitle")}</h1>
+        </div>
         {s && progress && <Summary s={s} progress={progress} />}
         {s && (
           <div className="mb-2 space-y-1 px-2">
