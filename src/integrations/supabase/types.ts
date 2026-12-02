@@ -248,6 +248,7 @@ export type Database = {
           display_name: string
           games: number
           games_24h: number
+          top_level: string
           user_id: string
         }[]
       }

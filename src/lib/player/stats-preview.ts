@@ -24,14 +24,14 @@ export const previewProgress = {
 } satisfies Progress;
 
 export const previewMonthlyRows = [
-  { user_id: "preview-elin", display_name: "Elin", avatar: "🦊", avatar_image: "", country: "SE", games: 34, games_24h: 3 },
-  { user_id: "preview-oskar", display_name: "Oskar", avatar: "🐼", avatar_image: "", country: "SE", games: 29, games_24h: 2 },
-  { user_id: "preview-maja", display_name: "Maja", avatar: "🦉", avatar_image: "", country: "NO", games: 24, games_24h: 1 },
-  { user_id: "preview-noah", display_name: "Noah", avatar: "🐯", avatar_image: "", country: "DK", games: 19, games_24h: 0 },
-  { user_id: "preview-astrid", display_name: "Astrid", avatar: "🐨", avatar_image: "", country: "SE", games: 16, games_24h: 4 },
-  { user_id: "preview-lucas", display_name: "Lucas", avatar: "🦁", avatar_image: "", country: "FI", games: 12, games_24h: 1 },
-  { user_id: "preview-wilma", display_name: "Wilma", avatar: "🐸", avatar_image: "", country: "SE", games: 9, games_24h: 0 },
-  { user_id: "preview-hugo", display_name: "Hugo", avatar: "🐵", avatar_image: "", country: "SE", games: 6, games_24h: 2 },
+  { user_id: "preview-elin", display_name: "Elin", avatar: "🦊", avatar_image: "", country: "SE", games: 34, games_24h: 3, top_level: "ultra" },
+  { user_id: "preview-oskar", display_name: "Oskar", avatar: "🐼", avatar_image: "", country: "SE", games: 29, games_24h: 2, top_level: "master" },
+  { user_id: "preview-maja", display_name: "Maja", avatar: "🦉", avatar_image: "", country: "NO", games: 24, games_24h: 1, top_level: "hard" },
+  { user_id: "preview-noah", display_name: "Noah", avatar: "🐯", avatar_image: "", country: "DK", games: 19, games_24h: 0, top_level: "expert" },
+  { user_id: "preview-astrid", display_name: "Astrid", avatar: "🐨", avatar_image: "", country: "SE", games: 16, games_24h: 4, top_level: "impossible" },
+  { user_id: "preview-lucas", display_name: "Lucas", avatar: "🦁", avatar_image: "", country: "FI", games: 12, games_24h: 1, top_level: "medium" },
+  { user_id: "preview-wilma", display_name: "Wilma", avatar: "🐸", avatar_image: "", country: "SE", games: 9, games_24h: 0, top_level: "easy" },
+  { user_id: "preview-hugo", display_name: "Hugo", avatar: "🐵", avatar_image: "", country: "SE", games: 6, games_24h: 2, top_level: "medium" },
 ] satisfies MonthlyPreviewRow[];
 
 /** Example friends for the preview only; never shown in the iPhone/Android apps. */

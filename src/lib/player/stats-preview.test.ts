@@ -20,6 +20,8 @@ describe("statistics preview examples", () => {
       expect(row.games).toBeGreaterThan(0);
       expect(row.games_24h).toBeGreaterThanOrEqual(0);
       expect(row.games_24h).toBeLessThanOrEqual(row.games);
+      // Every example row carries the level label shown after the name.
+      expect(LEVELS).toContain(row.top_level);
       if (i > 0) expect(row.games).toBeLessThanOrEqual(previewMonthlyRows[i - 1].games);
     }
   });

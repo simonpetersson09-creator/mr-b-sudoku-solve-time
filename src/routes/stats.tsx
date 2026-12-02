@@ -4,7 +4,7 @@ import { ArrowLeft, BarChart3, Flame } from "lucide-react";
 import { supabase } from "@/lib/auth/client";
 import { getMonthlyMostActive } from "@/lib/backend/online.functions";
 import { readPageCache, writePageCache } from "@/lib/page-cache";
-import { LEVELS } from "@/lib/sudoku/engine";
+import { LEVELS, isLevel, type Level } from "@/lib/sudoku/engine";
 import { LEVEL_KEY, formatTime } from "@/lib/sudoku/format";
 import { loadAllTime, loadProgress, type AllTimeStats } from "@/lib/player/storage";
 import { type Progress } from "@/lib/player/unlock";
@@ -146,10 +146,12 @@ function MonthlyMostActive() {
             const p = podium[i];
             if (!p) return null;
             const first = i === 0;
+            const lv = isLevel(p.top_level) ? p.top_level : null;
             return (
               <div key={p.user_id} className={`min-w-0 flex-1 rounded-2xl border text-center ${first ? "border-gold/50 bg-gold/10 pb-3 pt-3" : "border-border/40 bg-secondary/50 pb-2 pt-2"} ${p.user_id === me ? "ring-1 ring-primary/60" : ""}`}>
                 <span className="text-xl leading-none" aria-hidden="true">{["🥇", "🥈", "🥉"][i]}</span>
                 <p className="mt-1 truncate text-xs font-semibold text-foreground">{p.display_name}</p>
+                {lv && <span className={`mx-auto mt-1 inline-block max-w-full truncate rounded-md border px-1.5 py-px text-[9px] font-semibold ${first ? "border-gold/50 bg-gold/15 text-gold" : "border-border/60 text-foreground/80"}`}>{t(LEVEL_KEY[lv])}</span>}
                 <p className="font-display text-base font-bold tabular-nums text-gold">{p.games.toLocaleString(lang)}</p>
                 <p className="text-[10px] tabular-nums text-muted-foreground">{p.games_24h ? `+ ${p.games_24h.toLocaleString(lang)}` : "—"}</p>
               </div>
@@ -165,10 +167,14 @@ function MonthlyMostActive() {
           </div>
           {rest.map((p, i) => {
             const rank = podium.length ? i + 4 : i + 1;
+            const lv = isLevel(p.top_level) ? p.top_level : null;
             return (
               <div key={p.user_id} className={`flex items-center gap-2.5 px-3 py-2 ${i > 0 || !podium.length ? "border-t border-border/20" : ""} ${p.user_id === me ? "bg-primary/10" : ""}`}>
                 <span className="w-7 shrink-0 text-center font-display font-bold tabular-nums text-muted-foreground">{rank}</span>
-                <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-foreground">{p.display_name}</p></div>
+                <div className="flex min-w-0 flex-1 items-center gap-1.5">
+                  <p className="truncate text-sm font-semibold text-foreground">{p.display_name}</p>
+                  {lv && <span className="shrink-0 rounded-md border border-border/60 px-1.5 py-px text-[9px] font-semibold text-foreground/80">{t(LEVEL_KEY[lv])}</span>}
+                </div>
                 <p className="w-14 shrink-0 text-right font-display text-sm tabular-nums text-muted-foreground">{p.games_24h ? `+ ${p.games_24h.toLocaleString(lang)}` : "—"}</p>
                 <p className="w-12 shrink-0 text-right font-display text-base font-bold tabular-nums text-gold">{p.games.toLocaleString(lang)}</p>
               </div>

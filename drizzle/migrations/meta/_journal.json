@@ -71,6 +71,13 @@
       "when": 1796220541949,
       "tag": "0009_friends",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796222163288,
+      "tag": "0010_monthly_leaderboard_top_level",
+      "breakpoints": true
     }
   ]
 }
