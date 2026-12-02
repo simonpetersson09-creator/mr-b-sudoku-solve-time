@@ -11,7 +11,7 @@ export const previewAllTimeStats = {
   easy: { played: 18, wins: 16, perfect: 12, bestMs: 161_000, totalMs: 3_240_000 },
   medium: { played: 14, wins: 11, perfect: 7, bestMs: 312_000, totalMs: 5_040_000 },
   hard: { played: 9, wins: 7, perfect: 4, bestMs: 514_000, totalMs: 5_280_000 },
-  expert: { played: 6, wins: 4, perfect: 2, bestMs: 848_000, totalMs: 4_740_000 },
+  expert: { played: 6, wins: 4, perfect: 2, bestMs: 848_000, totalMs: 5_760_000 },
   ultra: { played: 4, wins: 3, perfect: 1, bestMs: 1_184_000, totalMs: 5_520_000 },
   impossible: { played: 2, wins: 1, perfect: 0, bestMs: 1_880_000, totalMs: 4_680_000 },
   master: { played: 1, wins: 0, perfect: 0, bestMs: null, totalMs: 3_120_000 },
