@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowLeft, BarChart3, ChevronRight, Copy, Grid3x3, Timer, Trophy, KeyRound, UserPlus, Users, X } from "lucide-react";
 import { toast } from "sonner";
+import { Capacitor } from "@capacitor/core";
 import { Button } from "@/components/ui/button";
 import { ensurePlayerSession } from "@/lib/auth/player";
 import { addFriend, getFriends, removeFriend, syncFriendStats } from "@/lib/backend/friends.functions";
@@ -89,16 +90,19 @@ function FriendsPage() {
   const invite = async () => {
     if (!state?.code) return;
     const text = t("friendsInviteText", { code: state.code });
+    // Share synchronously from the tap: an await before navigator.share loses the browser's tap permission.
     try {
-      const { Capacitor } = await import("@capacitor/core");
       if (Capacitor.isNativePlatform()) { const { Share } = await import("@capacitor/share"); await Share.share({ title: "Mr.B. Sudoku", text }); return; }
       if (typeof navigator.share === "function") { await navigator.share({ title: "Mr.B. Sudoku", text }); return; }
-      await navigator.clipboard.writeText(text); toast.success(t("friendsCopied"));
-    } catch { /* share sheet dismissed */ }
+    } catch (err) {
+      if (err instanceof Error && err.name === "AbortError") return; // player closed the share sheet
+    }
+    try { await navigator.clipboard.writeText(text); toast.success(t("friendsCopied")); }
+    catch { toast(text, { duration: 10000 }); }
   };
   const copyCode = async () => {
     if (!state?.code) return;
-    try { await navigator.clipboard.writeText(state.code); toast.success(t("friendsCopied")); } catch { /* clipboard unavailable */ }
+    try { await navigator.clipboard.writeText(state.code); toast.success(t("friendsCopied")); } catch { toast(state.code, { duration: 10000 }); }
   };
 
   const friends = state?.friends ?? [];
