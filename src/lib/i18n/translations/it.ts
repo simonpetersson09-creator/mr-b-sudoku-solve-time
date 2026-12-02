@@ -25,9 +25,6 @@ export const it: Record<TranslationKey, string> = {
   languageLabel: "Lingua",
   statsTitle: "Statistiche",
   statWins: "Vittorie",
-  statPerfect: "Senza errori",
-  statPerfectInfo: "Risolvato senza errori e senza suggerimenti.",
-  statPerfectInfoLabel: "Cosa significa Senza errori?",
 
   resetStats: "Azzera statistiche",
   signIn: "Accedi",

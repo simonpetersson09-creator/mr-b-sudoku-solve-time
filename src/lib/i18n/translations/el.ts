@@ -25,9 +25,6 @@ export const el: Record<TranslationKey, string> = {
   languageLabel: "Γλώσσα",
   statsTitle: "Στατιστικά",
   statWins: "Νίκες",
-  statPerfect: "Άψογα",
-  statPerfectInfo: "Ελύθηκε χωρίς λάθη και χωρίς υποδείξεις.",
-  statPerfectInfoLabel: "Τι σημαίνει Άψογα;",
 
   resetStats: "Μηδενισμός στατιστικών",
   signIn: "Σύνδεση",

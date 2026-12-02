@@ -34,9 +34,6 @@ export const gu: Record<TranslationKey, string> = {
 
   statsTitle: "આંકડા",
   statWins: "જીત",
-  statPerfect: "નિષ્કલંક",
-  statPerfectInfo: "ભૂલ વગર અને સૂચન વગર ઉકેલ્યું.",
-  statPerfectInfoLabel: "નિષ્કલંક એટલે શું?",
 
   resetStats: "આંકડા રીસેટ કરો",
 

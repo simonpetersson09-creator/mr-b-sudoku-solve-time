@@ -25,9 +25,6 @@ export const hr: Record<TranslationKey, string> = {
   languageLabel: "Jezik",
   statsTitle: "Statistika",
   statWins: "Pobjede",
-  statPerfect: "Bez grešaka",
-  statPerfectInfo: "Riješeno bez grešaka i bez nagovještaja.",
-  statPerfectInfoLabel: "Što znači Bez grešaka?",
 
   resetStats: "Poništi statistiku",
   signIn: "Prijavi se",
