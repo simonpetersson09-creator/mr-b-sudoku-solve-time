@@ -1,8 +1,9 @@
 # Roadmap: Mr.B. Sudoku
 
 ## Native-versionskontroll (2026-12-02)
-- [x] `native:verify` läser Android- och iOS-versioner dynamiskt och kräver giltiga, samstämmiga nummer utan fasta releasenummer.
-- [x] Regressionstester, native-webbpaket, iOS-/Android-synk och native-kontroll godkända; övriga kontroller oförändrade.
+- [x] `native:verify` läser Android- och iOS-versioner dynamiskt och kräver giltiga nummer utan fasta releasenummer.
+- [x] Android och iOS får ha olika versioner och buildnummer (oberoende publicering).
+- [x] Regressionstester, native-webbpaket, iOS-/Android-synk och native-kontroll godkända; övriga kontroller oförändrade. Hela testsviten: 519 godkända, 0 misslyckade.
 
 ## Statistiksidans utseende (2026-12-02)
 - [x] Ta bort avatar-emojis och flaggor ur Månadens flitigaste.

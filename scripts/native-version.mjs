@@ -15,6 +15,5 @@ export function readNativeVersions(gradle, ios) {
   const [iosBuild] = iosBuilds, [iosName] = iosNames;
   if (!build.test(iosBuild)) throw new Error(`Invalid iOS build number: ${iosBuild}`);
   if (!semver.test(iosName)) throw new Error(`Invalid iOS marketing version: ${iosName}`);
-  if (iosName !== androidName) throw new Error(`App version differs between Android (${androidName}) and iOS (${iosName})`);
   return `Android ${androidName} (${androidCode}), iOS ${iosName} (build ${iosBuild})`;
 }

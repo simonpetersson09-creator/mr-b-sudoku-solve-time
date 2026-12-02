@@ -35,7 +35,7 @@
 - The published website is download-only (`src/server.ts` + pure `src/lib/web-access.ts`); preview hosts and native origins are never gated.
 - Capacitor bundles `dist-native` offline; iOS verification is platform-specific and Xcode handoff vendors Swift plugin sources. No signing credentials or publishing.
 - Native packaging redirects every backend-function import spelling to `src/lib/native/online-client.ts`; it sends the app-owned session bearer to Sudoku's authenticated native endpoint, mirrors all web operations, and imports server types only to keep privileged code out of both platform bundles.
-- Native identity/version must agree across Capacitor, both platform projects and verification tests; the Apple team stays empty until supplied, so unsigned preparation cannot silently become a release build.
+- Native identity must agree across Capacitor, both platform projects and verification tests; the Apple team stays empty until supplied, so unsigned preparation cannot silently become a release build.
 - Ads: AdMob/UMP/ATT in `src/lib/ads/`; hints only on tagged SDK Rewarded events with a one-shot game-bound claim (dismissal is not a reward). Fullscreen ownership lasts until SDK closure; result exits dedupe by game ID. Production uses approved Sudoku units, development Google samples.
 - AndroidBackButton is the only owner of native back events; leaving a game via back returns home because games save continuously.
 - App icon/splash source is `resources/icon.png`; `scripts/make-icons.mjs` regenerates committed `resources/` and `scripts/set-native-icons.mjs` copies them into the native projects.
@@ -57,4 +57,4 @@
 - Multi-key saves/results use a durable intent journal to prevent partial-write recounts.
 - Admin events use ID keysets/ceiling; unavailable installation/version metrics stay unknown.
 - Native activity uses pause/resume; background network recovery cannot resume it.
-- Native version checks read current Gradle/Xcode values (`scripts/native-version.mjs`): valid semver/build numbers, Debug=Release, same marketing version on both platforms; never hardcode release numbers.
+- Native version checks read current Gradle/Xcode values (`scripts/native-version.mjs`): valid semver/build numbers, Debug=Release on iOS; Android and iOS versions are independent (separate releases); never hardcode release numbers.
