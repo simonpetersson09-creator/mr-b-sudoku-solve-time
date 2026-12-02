@@ -133,6 +133,8 @@ export const no: Record<TranslationKey, string> = {
   statAvgTime: "Gjennomsnittstid",
   statsNote: "Spilt teller bare fullførte spill. Seier = løst uten hint.",
   statsAllTime: "Totalt",
+  statsMineTitle: "Din statistikk",
+  statsMineSubtitle: "Alle dine fullførte spill fra start, på denne enheten",
   hofGamesTitle: "Månedens flittigste",
   hofGamesSubtitle: "Flest løste sudoku denne måneden",
   hofGames: "spill",

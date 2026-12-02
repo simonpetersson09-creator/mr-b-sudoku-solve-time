@@ -133,6 +133,8 @@ export const gu: Record<TranslationKey, string> = {
   statAvgTime: "સરેરાશ સમય",
   statsNote: "માત્ર પૂર્ણ થયેલી રમતો ગણાય છે. જીત = સંકેત વગર ઉકેલેલી રમત.",
   statsAllTime: "કુલ",
+  statsMineTitle: "તમારા આંકડા",
+  statsMineSubtitle: "આ ઉપકરણ પર શરૂઆતથી તમારી બધી પૂરી રમતો",
   hofGamesTitle: "મહિનાના સૌથી સક્રિય",
   hofGamesSubtitle: "આ મહિને સૌથી વધુ સુડોકુ ઉકેલ્યા",
   hofGames: "રમતો",

@@ -133,6 +133,8 @@ export const vi: Record<TranslationKey, string> = {
   statAvgTime: "Thời gian trung bình",
   statsNote: "Số ván đã chơi chỉ tính các ván đã hoàn thành. Thắng = giải xong mà không dùng gợi ý.",
   statsAllTime: "Tổng cộng",
+  statsMineTitle: "Thống kê của bạn",
+  statsMineSubtitle: "Tất cả ván đã hoàn thành từ đầu, trên thiết bị này",
   hofGamesTitle: "Chăm chỉ nhất tháng",
   hofGamesSubtitle: "Giải được nhiều Sudoku nhất tháng này",
   hofGames: "ván",

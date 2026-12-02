@@ -116,6 +116,8 @@ export const sl: Record<TranslationKey, string> = {
   statAvgTime: "Povprečni čas",
   statsNote: "Med odigrane štejejo le končane igre. Zmaga = rešeno brez namigov.",
   statsAllTime: "Skupaj",
+  statsMineTitle: "Tvoja statistika",
+  statsMineSubtitle: "Vse dokončane igre od začetka, na tej napravi",
   hofGamesTitle: "Najmarljivejši ta mesec",
   hofGamesSubtitle: "Največ rešenih sudokujev ta mesec",
   hofGames: "iger",

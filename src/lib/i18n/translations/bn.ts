@@ -133,6 +133,8 @@ export const bn: Record<TranslationKey, string> = {
   statAvgTime: "গড় সময়",
   statsNote: "শুধু শেষ করা খেলা গণনা করা হয়। জয় = ইঙ্গিত ছাড়া সমাধান।",
   statsAllTime: "মোট",
+  statsMineTitle: "আপনার পরিসংখ্যান",
+  statsMineSubtitle: "এই ডিভাইসে শুরু থেকে আপনার সব শেষ করা খেলা",
   hofGamesTitle: "মাসের সেরা কর্মী",
   hofGamesSubtitle: "এই মাসে সবচেয়ে বেশি সুডোকু সমাধানকারী",
   hofGames: "খেলা",

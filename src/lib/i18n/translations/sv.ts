@@ -146,6 +146,8 @@ export const sv = {
   statAvgTime: "Snittid",
   statsNote: "Spelade räknar bara färdiga spel. Vinst = löst utan ledtråd.",
   statsAllTime: "Totalt",
+  statsMineTitle: "Din statistik",
+  statsMineSubtitle: "Alla dina avslutade spel sedan start, på den här enheten",
   hofGamesTitle: "Månadens flitigaste",
   hofGamesSubtitle: "Flest lösta Sudoku den här månaden",
   hofGames: "spel",

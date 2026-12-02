@@ -116,6 +116,8 @@ export const ca: Record<TranslationKey, string> = {
   statAvgTime: "Temps mitjà",
   statsNote: "Només es compten les partides acabades. Victòria = resolta sense pistes.",
   statsAllTime: "Total",
+  statsMineTitle: "Les teves estadístiques",
+  statsMineSubtitle: "Totes les partides acabades des de l'inici, en aquest dispositiu",
   hofGamesTitle: "Els més actius del mes",
   hofGamesSubtitle: "Més sudokus resolts aquest mes",
   hofGames: "partides",

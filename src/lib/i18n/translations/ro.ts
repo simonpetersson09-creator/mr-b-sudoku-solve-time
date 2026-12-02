@@ -133,6 +133,8 @@ export const ro: Record<TranslationKey, string> = {
   statAvgTime: "Timp mediu",
   statsNote: "Sunt numărate doar jocurile încheiate. Victorie = rezolvat fără indicii.",
   statsAllTime: "Total",
+  statsMineTitle: "Statisticile tale",
+  statsMineSubtitle: "Toate jocurile terminate de la început, pe acest dispozitiv",
   hofGamesTitle: "Cei mai activi din această lună",
   hofGamesSubtitle: "Cele mai multe sudoku rezolvate luna aceasta",
   hofGames: "jocuri",

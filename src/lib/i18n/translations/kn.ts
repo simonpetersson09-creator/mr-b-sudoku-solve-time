@@ -133,6 +133,8 @@ export const kn: Record<TranslationKey, string> = {
   statAvgTime: "ಸರಾಸರಿ ಸಮಯ",
   statsNote: "ಪೂರ್ಣಗೊಳಿಸಿದ ಆಟಗಳನ್ನು ಮಾತ್ರ ಲೆಕ್ಕಿಸಲಾಗುತ್ತದೆ. ಗೆಲುವು = ಸುಳಿವಿಲ್ಲದೆ ಬಿಡಿಸಿದ್ದು.",
   statsAllTime: "ಒಟ್ಟು",
+  statsMineTitle: "ನಿಮ್ಮ ಅಂಕಿಅಂಶ",
+  statsMineSubtitle: "ಈ ಸಾಧನದಲ್ಲಿ ಆರಂಭದಿಂದ ನೀವು ಮುಗಿಸಿದ ಎಲ್ಲಾ ಆಟಗಳು",
   hofGamesTitle: "ಈ ತಿಂಗಳ ಅತ್ಯಂತ ಸಕ್ರಿಯರು",
   hofGamesSubtitle: "ಈ ತಿಂಗಳು ಅತಿ ಹೆಚ್ಚು ಸುಡೋಕು ಪರಿಹರಿಸಿದವರು",
   hofGames: "ಆಟಗಳು",

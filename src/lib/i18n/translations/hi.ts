@@ -133,6 +133,8 @@ export const hi: Record<TranslationKey, string> = {
   statAvgTime: "औसत समय",
   statsNote: "खेले गए में सिर्फ़ पूरे हुए खेल गिने जाते हैं। जीत = बिना संकेत के हल किया गया खेल।",
   statsAllTime: "कुल",
+  statsMineTitle: "आपके आँकड़े",
+  statsMineSubtitle: "इस डिवाइस पर शुरू से आपके सभी पूरे खेल",
   hofGamesTitle: "महीने के सबसे सक्रिय",
   hofGamesSubtitle: "इस महीने सबसे ज़्यादा सुडोकू हल किए गए",
   hofGames: "खेल",

@@ -116,6 +116,8 @@ export const el: Record<TranslationKey, string> = {
   statAvgTime: "Μέσος χρόνος",
   statsNote: "Μετρούν μόνο τα ολοκληρωμένα παιχνίδια. Νίκη = λύση χωρίς βοήθειες.",
   statsAllTime: "Συνολικά",
+  statsMineTitle: "Τα στατιστικά σου",
+  statsMineSubtitle: "Όλα τα ολοκληρωμένα παιχνίδια από την αρχή, σε αυτή τη συσκευή",
   hofGamesTitle: "Οι πιο δραστήριοι του μήνα",
   hofGamesSubtitle: "Τα περισσότερα λυμένα Σουντόκου αυτόν τον μήνα",
   hofGames: "παιχν.",

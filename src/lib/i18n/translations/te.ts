@@ -133,6 +133,8 @@ export const te: Record<TranslationKey, string> = {
   statAvgTime: "సగటు సమయం",
   statsNote: "పూర్తి చేసిన ఆటలను మాత్రమే లెక్కిస్తాం. గెలుపు = సూచనలు లేకుండా పరిష్కరించడం.",
   statsAllTime: "మొత్తం",
+  statsMineTitle: "మీ గణాంకాలు",
+  statsMineSubtitle: "ఈ పరికరంలో మొదటి నుండి మీరు ముగించిన అన్ని ఆటలు",
   hofGamesTitle: "ఈ నెలలో అత్యంత చురుకైనవారు",
   hofGamesSubtitle: "ఈ నెలలో అత్యధిక సుడోకులను పరిష్కరించారు",
   hofGames: "ఆటలు",

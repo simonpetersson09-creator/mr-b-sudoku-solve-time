@@ -133,6 +133,8 @@ export const tr: Record<TranslationKey, string> = {
   statAvgTime: "Ortalama süre",
   statsNote: "Oynanan sayısına yalnızca tamamlanan oyunlar dahildir. Kazanma = ipucu kullanmadan çözme.",
   statsAllTime: "Toplam",
+  statsMineTitle: "İstatistiklerin",
+  statsMineSubtitle: "Bu cihazda başından beri bitirdiğin tüm oyunlar",
   hofGamesTitle: "Ayın En Aktifleri",
   hofGamesSubtitle: "Bu ay en çok sudoku çözenler",
   hofGames: "oyun",

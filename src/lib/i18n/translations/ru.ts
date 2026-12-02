@@ -133,6 +133,8 @@ export const ru: Record<TranslationKey, string> = {
   statAvgTime: "Среднее время",
   statsNote: "Учитываются только завершённые игры. Победа — решение без подсказок.",
   statsAllTime: "Всего",
+  statsMineTitle: "Ваша статистика",
+  statsMineSubtitle: "Все завершённые игры с самого начала, на этом устройстве",
   hofGamesTitle: "Самые активные за месяц",
   hofGamesSubtitle: "Больше всего решённых судоку в этом месяце",
   hofGames: "игры",

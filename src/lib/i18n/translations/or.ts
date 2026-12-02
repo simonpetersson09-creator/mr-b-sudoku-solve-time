@@ -133,6 +133,8 @@ export const or: Record<TranslationKey, string> = {
   statAvgTime: "ହାରାହାରି ସମୟ",
   statsNote: "କେବଳ ଶେଷ ହୋଇଥିବା ଖେଳ ଗଣାଯାଏ। ବିଜୟ = ସଙ୍କେତ ବିନା ସମାଧାନ।",
   statsAllTime: "ମୋଟ",
+  statsMineTitle: "ଆପଣଙ୍କ ପରିସଂଖ୍ୟାନ",
+  statsMineSubtitle: "ଏହି ଡିଭାଇସରେ ଆରମ୍ଭରୁ ଆପଣଙ୍କ ସମସ୍ତ ସମାପ୍ତ ଖେଳ",
   hofGamesTitle: "ମାସର ସବୁଠାରୁ ସକ୍ରିୟ",
   hofGamesSubtitle: "ଏହି ମାସରେ ସର୍ବାଧିକ ସୁଡୋକୁ ସମାଧାନ ହୋଇଛି",
   hofGames: "ଖେଳ",

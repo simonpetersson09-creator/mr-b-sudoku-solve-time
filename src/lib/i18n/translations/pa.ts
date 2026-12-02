@@ -133,6 +133,8 @@ export const pa: Record<TranslationKey, string> = {
   statAvgTime: "ਔਸਤ ਸਮਾਂ",
   statsNote: "ਸਿਰਫ਼ ਪੂਰੀਆਂ ਹੋਈਆਂ ਗੇਮਾਂ ਗਿਣੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਜਿੱਤ = ਬਿਨਾਂ ਇਸ਼ਾਰੇ ਹੱਲ ਕੀਤੀ ਗੇਮ।",
   statsAllTime: "ਕੁੱਲ",
+  statsMineTitle: "ਤੁਹਾਡੇ ਅੰਕੜੇ",
+  statsMineSubtitle: "ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਸ਼ੁਰੂ ਤੋਂ ਤੁਹਾਡੀਆਂ ਸਾਰੀਆਂ ਪੂਰੀਆਂ ਖੇਡਾਂ",
   hofGamesTitle: "ਇਸ ਮਹੀਨੇ ਦੇ ਸਭ ਤੋਂ ਸਰਗਰਮ",
   hofGamesSubtitle: "ਇਸ ਮਹੀਨੇ ਸਭ ਤੋਂ ਵੱਧ ਸੁਡੋਕੁ ਹੱਲ ਕੀਤੇ",
   hofGames: "ਖੇਡਾਂ",

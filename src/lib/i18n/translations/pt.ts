@@ -133,6 +133,8 @@ export const pt: Record<TranslationKey, string> = {
   statAvgTime: "Tempo médio",
   statsNote: "Só contam os jogos concluídos. Vitória = resolvido sem ajudas.",
   statsAllTime: "Total",
+  statsMineTitle: "As suas estatísticas",
+  statsMineSubtitle: "Todos os seus jogos terminados desde o início, neste dispositivo",
   hofGamesTitle: "Os mais ativos do mês",
   hofGamesSubtitle: "Mais sudokus resolvidos este mês",
   hofGames: "jogos",

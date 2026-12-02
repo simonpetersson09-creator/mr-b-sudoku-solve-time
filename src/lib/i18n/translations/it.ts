@@ -116,6 +116,8 @@ export const it: Record<TranslationKey, string> = {
   statAvgTime: "Tempo medio",
   statsNote: "Si contano solo le partite completate. Vittoria = risolto senza suggerimenti.",
   statsAllTime: "Totale",
+  statsMineTitle: "Le tue statistiche",
+  statsMineSubtitle: "Tutte le tue partite concluse dall'inizio, su questo dispositivo",
   hofGamesTitle: "I più attivi del mese",
   hofGamesSubtitle: "Maggior numero di sudoku risolti questo mese",
   hofGames: "partite",

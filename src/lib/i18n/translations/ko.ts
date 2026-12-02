@@ -133,6 +133,8 @@ export const ko: Record<TranslationKey, string> = {
   statAvgTime: "평균 시간",
   statsNote: "완료한 게임만 플레이 횟수에 포함됩니다. 승리 = 힌트 없이 풀기.",
   statsAllTime: "전체",
+  statsMineTitle: "내 통계",
+  statsMineSubtitle: "이 기기에서 처음부터 끝낸 모든 게임",
   hofGamesTitle: "이달의 최다 완료",
   hofGamesSubtitle: "이번 달에 가장 많은 스도쿠를 푼 플레이어",
   hofGames: "게임 수",

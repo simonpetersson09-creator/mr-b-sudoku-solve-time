@@ -133,6 +133,8 @@ export const de: Record<TranslationKey, string> = {
   statAvgTime: "Durchschnittszeit",
   statsNote: "Unter „Gespielt“ zählen nur abgeschlossene Spiele. Sieg = ohne Tipps gelöst.",
   statsAllTime: "Insgesamt",
+  statsMineTitle: "Deine Statistik",
+  statsMineSubtitle: "Alle deine beendeten Spiele seit Beginn, auf diesem Gerät",
   hofGamesTitle: "Fleißigste des Monats",
   hofGamesSubtitle: "Die meisten gelösten Sudokus diesen Monat",
   hofGames: "Spiele",

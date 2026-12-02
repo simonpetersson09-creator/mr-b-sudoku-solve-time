@@ -133,6 +133,8 @@ export const id: Record<TranslationKey, string> = {
   statAvgTime: "Waktu rata-rata",
   statsNote: "Dimainkan hanya menghitung permainan yang selesai. Menang = selesai tanpa petunjuk.",
   statsAllTime: "Total",
+  statsMineTitle: "Statistik kamu",
+  statsMineSubtitle: "Semua permainan selesai sejak awal, di perangkat ini",
   hofGamesTitle: "Paling Aktif Bulan Ini",
   hofGamesSubtitle: "Sudoku terbanyak diselesaikan bulan ini",
   hofGames: "game",

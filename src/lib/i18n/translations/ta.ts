@@ -133,6 +133,8 @@ export const ta: Record<TranslationKey, string> = {
   statAvgTime: "சராசரி நேரம்",
   statsNote: "முடித்த ஆட்டங்கள் மட்டுமே கணக்கிடப்படும். குறிப்பு இல்லாமல் தீர்த்தால் வெற்றி.",
   statsAllTime: "மொத்தம்",
+  statsMineTitle: "உங்கள் புள்ளிவிவரம்",
+  statsMineSubtitle: "இந்தச் சாதனத்தில் தொடக்கம் முதல் நீங்கள் முடித்த அனைத்து ஆட்டங்கள்",
   hofGamesTitle: "மாதத்தின் மிக சுறுசுறுப்பானவர்கள்",
   hofGamesSubtitle: "இந்த மாதத்தில் அதிக சுடோகு தீர்த்தவர்கள்",
   hofGames: "ஆட்டங்கள்",

@@ -133,6 +133,8 @@ export const mr: Record<TranslationKey, string> = {
   statAvgTime: "सरासरी वेळ",
   statsNote: "खेळलेल्यांमध्ये फक्त पूर्ण झालेले खेळ मोजले जातात. विजय = इशाऱ्यांशिवाय सोडवलेले कोडे.",
   statsAllTime: "एकूण",
+  statsMineTitle: "तुमची आकडेवारी",
+  statsMineSubtitle: "या डिव्हाइसवर सुरुवातीपासून तुमचे सर्व पूर्ण खेळ",
   hofGamesTitle: "या महिन्यातील सर्वात सक्रिय",
   hofGamesSubtitle: "या महिन्यात सर्वाधिक सुडोकू सोडवले",
   hofGames: "खेळ",

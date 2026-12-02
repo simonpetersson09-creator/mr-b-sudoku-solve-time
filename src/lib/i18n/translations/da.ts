@@ -133,6 +133,8 @@ export const da: Record<TranslationKey, string> = {
   statAvgTime: "Gennemsnitstid",
   statsNote: "Spillet tæller kun afsluttede spil. Sejr = løst uden tips.",
   statsAllTime: "I alt",
+  statsMineTitle: "Din statistik",
+  statsMineSubtitle: "Alle dine afsluttede spil fra start, på denne enhed",
   hofGamesTitle: "Månedens flittigste",
   hofGamesSubtitle: "Flest løste sudoku denne måned",
   hofGames: "spil",

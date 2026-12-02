@@ -116,6 +116,8 @@ export const fi: Record<TranslationKey, string> = {
   statAvgTime: "Keskimääräinen aika",
   statsNote: "Pelatuiksi lasketaan vain loppuun pelatut pelit. Voitto = ratkaistu ilman vihjeitä.",
   statsAllTime: "Kaikkiaan",
+  statsMineTitle: "Tilastosi",
+  statsMineSubtitle: "Kaikki pelaamasi pelit alusta asti tällä laitteella",
   hofGamesTitle: "Kuukauden ahkerimmat",
   hofGamesSubtitle: "Eniten ratkaistuja sudokuja tässä kuussa",
   hofGames: "pelit",

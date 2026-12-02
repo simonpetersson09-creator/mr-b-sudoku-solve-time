@@ -133,6 +133,8 @@ export const ml: Record<TranslationKey, string> = {
   statAvgTime: "ശരാശരി സമയം",
   statsNote: "പൂർത്തിയാക്കിയ കളികൾ മാത്രമാണ് എണ്ണുന്നത്. സൂചനകളില്ലാതെ പൂർത്തിയാക്കിയാൽ വിജയം.",
   statsAllTime: "ആകെ",
+  statsMineTitle: "നിങ്ങളുടെ സ്ഥിതിവിവരം",
+  statsMineSubtitle: "ഈ ഉപകരണത്തിൽ തുടക്കം മുതൽ നിങ്ങൾ പൂർത്തിയാക്കിയ എല്ലാ കളികളും",
   hofGamesTitle: "ഈ മാസത്തെ ഏറ്റവും സജീവം",
   hofGamesSubtitle: "ഈ മാസം ഏറ്റവും കൂടുതൽ സുഡോകു പരിഹരിച്ചവർ",
   hofGames: "കളികൾ",

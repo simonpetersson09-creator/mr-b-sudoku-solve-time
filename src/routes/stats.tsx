@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Flame } from "lucide-react";
+import { ArrowLeft, BarChart3, Flame } from "lucide-react";
 import { supabase } from "@/lib/auth/client";
 import { getMonthlyMostActive } from "@/lib/backend/online.functions";
 import { readPageCache, writePageCache } from "@/lib/page-cache";
@@ -41,6 +41,15 @@ function StatsPage() {
       <div className="home-stack">
         <Link to="/" className="mb-2 flex items-center gap-1 text-sm text-muted-foreground"><ArrowLeft size={16} /> {t("back")}</Link>
         <h1 className="brand-title mb-3 text-3xl">{t("statsTitle")}</h1>
+        {s && (
+          <div className="mb-2 space-y-1 px-2">
+            <div className="flex items-center gap-1.5">
+              <BarChart3 className="h-4 w-4 text-gold" />
+              <h2 className="text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground/80">{t("statsMineTitle")}</h2>
+            </div>
+            <p className="text-[11px] text-muted-foreground/70">{t("statsMineSubtitle")}</p>
+          </div>
+        )}
         {s && (
           <section className="overflow-hidden rounded-2xl border border-border/40 bg-secondary/50 text-sm">
             <div className="grid grid-cols-[minmax(0,1fr)_repeat(4,3.1rem)] gap-1 px-3 pb-1 pt-2 text-right text-[10px] text-muted-foreground">

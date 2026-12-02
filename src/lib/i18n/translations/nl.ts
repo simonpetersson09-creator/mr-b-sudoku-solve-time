@@ -116,6 +116,8 @@ export const nl: Record<TranslationKey, string> = {
   statAvgTime: "Gemiddelde tijd",
   statsNote: "Gespeeld telt alleen afgeronde spellen. Overwinning = opgelost zonder hints.",
   statsAllTime: "Totaal",
+  statsMineTitle: "Jouw statistieken",
+  statsMineSubtitle: "Al je voltooide spellen sinds het begin, op dit apparaat",
   hofGamesTitle: "Meest actieve van de maand",
   hofGamesSubtitle: "Meeste sudoku's opgelost deze maand",
   hofGames: "spellen",

@@ -116,6 +116,8 @@ export const pl: Record<TranslationKey, string> = {
   statAvgTime: "Średni czas",
   statsNote: "Liczba rozegranych gier obejmuje tylko ukończone gry. Wygrana = rozwiązanie bez podpowiedzi.",
   statsAllTime: "Łącznie",
+  statsMineTitle: "Twoje statystyki",
+  statsMineSubtitle: "Wszystkie ukończone gry od początku, na tym urządzeniu",
   hofGamesTitle: "Najaktywniejsi w tym miesiącu",
   hofGamesSubtitle: "Najwięcej rozwiązanych sudoku w tym miesiącu",
   hofGames: "gier",

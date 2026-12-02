@@ -133,6 +133,8 @@ export const uk: Record<TranslationKey, string> = {
   statAvgTime: "Середній час",
   statsNote: "Зіграними вважаються лише завершені ігри. Перемога — розв’язання без підказок.",
   statsAllTime: "Всього",
+  statsMineTitle: "Ваша статистика",
+  statsMineSubtitle: "Усі завершені ігри від початку, на цьому пристрої",
   hofGamesTitle: "Найактивніші цього місяця",
   hofGamesSubtitle: "Найбільше розв'язаних судоку цього місяця",
   hofGames: "ігри",
