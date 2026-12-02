@@ -1,5 +1,13 @@
 # Roadmap: Mr.B. Sudoku
 
+## Statistiksidans utseende (2026-12-02)
+- [x] Ta bort avatar-emojis och flaggor ur Månadens flitigaste.
+- [x] Räta till tabellen: nivånamn på en rad, bredare tidskolumner, lika radhöjd.
+- [x] Samma färgspråk: guld för bästa tid, vitt för resten i tabell och lista.
+- [x] Pall för topp tre, resten som ren lista.
+- [x] Sammanfattning överst: totalt klara spel, bästa tid, nuvarande nivå.
+- [ ] Verifiera mobilvyn, köra tester och spara ändringen.
+
 ## Testexempel i statistikvyn (2026-12-02)
 - [x] Visa exempelstatistik och åtta testnamn i Månadens flitigaste endast i webbförhandsvisningen.
 - [x] Verifiera mobilvyn och att produktion/native samt riktiga resultat inte påverkas.

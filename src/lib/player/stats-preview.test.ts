@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LEVELS } from "@/lib/sudoku/engine";
-import { previewAllTimeStats, previewMonthlyRows, previewStatsEnabled } from "./stats-preview";
+import { highestUnlocked } from "@/lib/player/unlock";
+import { previewAllTimeStats, previewMonthlyRows, previewProgress, previewStatsEnabled } from "./stats-preview";
 
 describe("statistics preview examples", () => {
   it("only enables examples in the development web preview", () => {
@@ -32,5 +33,10 @@ describe("statistics preview examples", () => {
       expect(stats.totalMs).toBeGreaterThanOrEqual(stats.played);
       if (stats.wins > 0) expect(stats.bestMs).toBeGreaterThan(0);
     }
+  });
+
+  it("keeps the example unlock counts equal to the example games and above easy", () => {
+    for (const level of LEVELS) expect(previewProgress[level]).toBe(previewAllTimeStats[level].played);
+    expect(highestUnlocked(previewProgress)).not.toBe("easy");
   });
 });

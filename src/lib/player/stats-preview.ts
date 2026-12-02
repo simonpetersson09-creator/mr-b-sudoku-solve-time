@@ -1,5 +1,6 @@
 import type { Database } from "@/integrations/supabase/types";
 import type { AllTimeStats } from "@/lib/player/storage";
+import type { Progress } from "@/lib/player/unlock";
 
 export type MonthlyPreviewRow = Database["public"]["Functions"]["get_monthly_most_active"]["Returns"][number];
 
@@ -16,6 +17,11 @@ export const previewAllTimeStats = {
   impossible: { played: 2, wins: 1, perfect: 0, bestMs: 1_880_000, totalMs: 4_680_000 },
   master: { played: 1, wins: 0, perfect: 0, bestMs: null, totalMs: 3_120_000 },
 } satisfies AllTimeStats;
+
+/** Unlock counts that match the example statistics, so the summary reads consistently. */
+export const previewProgress = {
+  easy: 18, medium: 14, hard: 9, expert: 6, ultra: 4, impossible: 2, master: 1,
+} satisfies Progress;
 
 export const previewMonthlyRows = [
   { user_id: "preview-elin", display_name: "Elin", avatar: "🦊", avatar_image: "", country: "SE", games: 34, games_24h: 3 },
