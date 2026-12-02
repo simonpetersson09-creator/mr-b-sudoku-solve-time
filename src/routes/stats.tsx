@@ -47,11 +47,11 @@ function StatsPage() {
         {s && progress && <Summary s={s} progress={progress} />}
         {s && (
           <div className="mb-2 space-y-1 px-2">
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center justify-center gap-1.5">
               <BarChart3 className="h-4 w-4 text-gold" />
               <h2 className="text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground/80">{t("statsMineTitle")}</h2>
             </div>
-            <p className="text-[11px] text-muted-foreground/70">{t("statsMineSubtitle")}</p>
+            <p className="text-center text-[11px] text-muted-foreground/70">{t("statsMineSubtitle")}</p>
           </div>
         )}
         {s && (
@@ -74,7 +74,7 @@ function StatsPage() {
             })}
           </section>
         )}
-        <p className="mt-1 px-2 text-[11px] text-muted-foreground">{t("statsNote")}</p>
+        <p className="mt-1 px-2 text-center text-[11px] text-muted-foreground">{t("statsNote")}</p>
         <MonthlyMostActive />
       </div>
     </main>
@@ -134,11 +134,11 @@ function MonthlyMostActive() {
   const rest = podium.length ? rows.slice(3) : rows;
   return (
     <section className="mt-5 space-y-2">
-      <div className="flex items-center gap-1.5 px-2">
+      <div className="flex items-center justify-center gap-1.5 px-2">
         <Flame className="h-4 w-4 text-gold" />
         <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground/80">{t("hofGamesTitle")}</p>
       </div>
-      <p className="-mt-1 px-2 text-[11px] text-muted-foreground/70">{t("hofGamesSubtitle")}</p>
+      <p className="-mt-1 px-2 text-center text-[11px] text-muted-foreground/70">{t("hofGamesSubtitle")}</p>
       {podium.length > 0 && (
         <div className="flex items-end gap-1.5">
           {[1, 0, 2].map((i) => {
