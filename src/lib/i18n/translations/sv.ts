@@ -184,9 +184,7 @@ export const sv = {
   friendsTitle: "Vänner",
   friendsSubtitle: "Jämför spelade Sudoku och bästa tid per nivå",
   friendsMyCode: "Din vänkod",
-  friendsCopy: "Kopiera",
   friendsCopied: "Koden är kopierad",
-  friendsShareHint: "Ge koden till en vän så kan ni se varandras statistik",
   friendsAddTitle: "Lägg till vän",
   friendsCodePlaceholder: "Vänkod",
   friendsAdd: "Lägg till",
@@ -199,6 +197,11 @@ export const sv = {
   errFriendSelf: "Det är din egen kod",
   errFriendLimit: "Max 50 vänner",
   errFriendRateLimited: "För många försök. Vänta en stund.",
+  friendsSolved: "Lösta",
+  friendsInvite: "Bjud in vänner",
+  friendsInviteText: "Spela Mr.B. Sudoku med mig! Lägg till min vänkod: {code}",
+  friendsMyStats: "Din Sudoku-statistik",
+  friendsSeeMore: "Se mer",
 };
 
 export type TranslationKey = keyof typeof sv;
