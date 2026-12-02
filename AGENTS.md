@@ -58,3 +58,4 @@
 - Admin events use ID keysets/ceiling; unavailable installation/version metrics stay unknown.
 - Native activity uses pause/resume; background network recovery cannot resume it.
 - Native version checks read current Gradle/Xcode values (`scripts/native-version.mjs`): valid semver/build numbers, Debug=Release on iOS; Android and iOS versions are independent (separate releases); never hardcode release numbers.
+- Android installs not from Google Play (`com.android.vending`) report the same test marker as TestFlight via `AppEnvironmentPlugin.java`; admin excludes them, unknown installer counts as real.

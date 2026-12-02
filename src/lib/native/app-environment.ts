@@ -5,7 +5,7 @@ export function isTestFlight(): Promise<boolean> {
   testFlightPromise ??= (async () => {
     try {
       const { Capacitor, registerPlugin } = await import("@capacitor/core");
-      if (!Capacitor.isNativePlatform() || Capacitor.getPlatform() !== "ios") return false;
+      if (!Capacitor.isNativePlatform() || !["ios", "android"].includes(Capacitor.getPlatform())) return false;
       const plugin = registerPlugin<{ isTestFlight(): Promise<{ testFlight?: boolean }> }>("AppEnvironment");
       const result = await plugin.isTestFlight();
       return result.testFlight === true;

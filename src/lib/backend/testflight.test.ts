@@ -9,9 +9,10 @@ describe("TestFlight admin exclusion", () => {
       { user_id: "tester", device_id: "test-phone", platform: "ios", detail: { testFlight: true } },
       { user_id: "player", device_id: "store-phone", platform: "ios", detail: { testFlight: false } },
       { user_id: "android", device_id: "android-phone", platform: "android", detail: { testFlight: true } },
+      { user_id: "play", device_id: "play-phone", platform: "android", detail: {} },
     ];
-    expect(adminActivityEvents(events, [])).toEqual([events[1], events[2]]);
-    expect(events).toHaveLength(3);
+    expect(adminActivityEvents(events, [])).toEqual([events[1], events[3]]);
+    expect(events).toHaveLength(4);
   });
 
   it("preserves the native TestFlight marker through every validated report kind", () => {
@@ -27,10 +28,14 @@ describe("TestFlight admin exclusion", () => {
     }
   });
 
-  it("does not mark App Store, Android or web reports as TestFlight", () => {
+  it("keeps the Android non-Play install marker", () => {
+    expect(logEventInput({ kind: "session", platform: "android", detail: { testFlight: true } }).detail["testFlight"]).toBe(true);
+  });
+
+  it("does not mark App Store, Play Store or web reports as TestFlight", () => {
     expect(testFlightDetail(false)).toEqual({});
     expect(logEventInput({ kind: "session", platform: "ios", detail: testFlightDetail(false) }).detail["testFlight"]).toBeUndefined();
-    expect(logEventInput({ kind: "session", platform: "android", detail: { testFlight: true } }).detail["testFlight"]).toBeUndefined();
+    expect(logEventInput({ kind: "session", platform: "android", detail: {} }).detail["testFlight"]).toBeUndefined();
     expect(logEventInput({ kind: "session", platform: "web", detail: { testFlight: true } }).detail["testFlight"]).toBeUndefined();
   });
 });

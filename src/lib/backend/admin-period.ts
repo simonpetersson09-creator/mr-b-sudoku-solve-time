@@ -7,7 +7,7 @@ export function adminActivityEvents<T extends { user_id: string | null; device_i
   const devices = new Set(exclusions.flatMap((e) => e.device_id ? [e.device_id] : []));
   return events.filter((e) => {
     const detail = e.detail && typeof e.detail === "object" ? e.detail as Record<string, unknown> : {};
-    const testFlight = e.platform === "ios" && detail["testFlight"] === true;
+    const testFlight = (e.platform === "ios" || e.platform === "android") && detail["testFlight"] === true;
     return !testFlight && !(e.user_id && users.has(e.user_id)) && !(e.device_id && devices.has(e.device_id));
   });
 }

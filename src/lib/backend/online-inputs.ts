@@ -25,7 +25,7 @@ export const logEventInput = (d: { kind: string; deviceId?: string; platform?: s
     const raw = d.detail ?? {};
     if (typeof raw !== "object" || Array.isArray(raw) || JSON.stringify(raw).length > 4000) throw new Error("err:bad_action");
     const v = typeof raw["v"] === "string" ? { v: raw["v"].slice(0, 30) } : {};
-    const testFlight = platform === "ios" && raw["testFlight"] === true ? { testFlight: true as const } : {};
+    const testFlight = (platform === "ios" || platform === "android") && raw["testFlight"] === true ? { testFlight: true as const } : {};
     let detail: Record<string, unknown>;
     if (kind === "session" || kind === "heartbeat" || kind === "session_end") {
       // Visit reports keep only a visit id, whole foreground seconds (max 4 h) and the app version.
@@ -63,7 +63,7 @@ export const logEventInput = (d: { kind: string; deviceId?: string; platform?: s
         else if (typeof value === "boolean" || (typeof value === "number" && Number.isFinite(value))) detail[key.slice(0, 40)] = value;
       }
     }
-    if (platform !== "ios" || raw["testFlight"] !== true) delete detail["testFlight"];
+    if ((platform !== "ios" && platform !== "android") || raw["testFlight"] !== true) delete detail["testFlight"];
     return { kind, platform, deviceId: String(d.deviceId ?? "").slice(0, 64) || null, detail };
   };
 export const deleteDataInput = (_d?: unknown) => ({ confirm: true as const });

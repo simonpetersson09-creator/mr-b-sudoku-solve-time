@@ -1,5 +1,10 @@
 # Roadmap: Mr.B. Sudoku
 
+## Android-testinstallationer i admin (2026-12-02)
+- [x] Dagens Android-enhet markerad som testenhet.
+- [x] Android-appar som inte installerats från Google Play räknas som test och utesluts automatiskt ur admin.
+- [ ] Kräver ny Android-build och publicerad serverändring; Java-kompilering återstår i Android Studio.
+
 ## Native-versionskontroll (2026-12-02)
 - [x] `native:verify` läser Android- och iOS-versioner dynamiskt och kräver giltiga nummer utan fasta releasenummer.
 - [x] Android och iOS får ha olika versioner och buildnummer (oberoende publicering).
