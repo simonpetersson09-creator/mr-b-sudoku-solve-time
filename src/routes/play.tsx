@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, BarChart3, Check, CircleX, Crown, Eraser, Lightbulb, Pause, Pencil, Play, Trophy, Undo2 } from "lucide-react";
+import { ArrowLeft, BarChart3, Check, CircleX, Crown, Eraser, Lightbulb, Pause, Pencil, Play, Trophy, Undo2, X } from "lucide-react";
 import { getRewardedState, preloadInterstitial, preloadRewarded, showOptionalRewarded, subscribeRewardedState } from "@/lib/ads/admob";
 import { createHintReward } from "@/lib/ads/hint-reward";
 import { Button } from "@/components/ui/button";
@@ -491,10 +491,24 @@ export function PlayPage() {
       </AlertDialog>
       {lost && showLost && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-[360px] rounded-2xl border bg-card p-5 text-center shadow-2xl">
-            <p className="text-4xl">😵</p>
-            <h2 className="brand-title mt-1 text-2xl">{t("gameOverTitle")}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{t("gameOverBody", { n: MAX_MISTAKES })}</p>
+          <div className="sdk-lost-panel w-full max-w-[360px] text-center">
+            <div className="sdk-lost-x"><X aria-hidden="true" /></div>
+            <h2 className="brand-title sdk-lost-title">{t("gameOverTitle")}</h2>
+            <p className="sdk-lost-sub">{t("gameOverBody", { n: MAX_MISTAKES })}</p>
+            <div className="sdk-lost-cards">
+              <div className="sdk-lost-card">
+                <span className="sdk-lost-card-label">{t("level")}</span>
+                <span className="sdk-lost-card-value">{t(LEVEL_KEY[state.level])}</span>
+              </div>
+              <div className="sdk-lost-card">
+                <span className="sdk-lost-card-label">{t("time")}</span>
+                <span className="sdk-lost-card-value">{formatTime(state.elapsedMs)}</span>
+              </div>
+              <div className="sdk-lost-card">
+                <span className="sdk-lost-card-label">{t("mistakes")}</span>
+                <span className="sdk-lost-dots">{Array.from({ length: MAX_MISTAKES }, (_, k) => <span key={k} className="sdk-dot" data-on={k < state.mistakes} />)}</span>
+              </div>
+            </div>
             <div className="home-stack mt-4">
               <button className="home-action home-action-gold" disabled={lossExit.leaving} onClick={() => void lossExit.leave(again)}>{t("playAgain")}</button>
               <button className="home-action home-action-ghost" disabled={lossExit.leaving} onClick={() => void lossExit.leave()}>{t("home")}</button>

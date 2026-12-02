@@ -762,6 +762,34 @@ main[data-level="master"] .sdk-level-pill { background: color-mix(in oklab, var(
 .sdk-fel-pill[data-bad="true"] { background: color-mix(in oklab, var(--destructive) 12%, var(--card)); border-color: color-mix(in oklab, var(--destructive) 45%, var(--border)); }
 .sdk-fel-pill[data-bad="true"] .sdk-fel-label { color: color-mix(in oklab, var(--destructive) 62%, var(--foreground)); }
 
+/* Förlustruta: mörk tealpanel med rött kryss, tre informationskort och guldknappen. */
+.sdk-lost-panel {
+  border-radius: 22px;
+  border: 1px solid color-mix(in oklab, var(--game-success) 28%, var(--border));
+  background: linear-gradient(180deg, color-mix(in oklab, var(--card) 94%, var(--game-success) 6%), var(--card));
+  padding: 22px 20px 20px;
+  box-shadow: 0 26px 60px -18px oklch(0 0 0 / 0.72), inset 0 1px 0 color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+.sdk-lost-x {
+  display: grid; width: 56px; height: 56px; margin: 0 auto; place-items: center;
+  border-radius: 999px; background: color-mix(in oklab, var(--destructive) 16%, var(--card));
+  border: 1px solid color-mix(in oklab, var(--destructive) 45%, var(--border));
+  box-shadow: 0 0 22px -6px color-mix(in oklab, var(--destructive) 55%, transparent);
+}
+.sdk-lost-x svg { width: 26px; height: 26px; color: var(--destructive); }
+.sdk-lost-title { margin-top: 12px; font-size: 26px; color: var(--game-gold); }
+.sdk-lost-sub { margin-top: 6px; font-size: 13px; color: var(--muted-foreground); }
+.sdk-lost-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+.sdk-lost-card {
+  display: flex; min-height: 60px; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+  padding: 10px 6px; border-radius: 14px; border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--secondary) 72%, transparent);
+}
+.sdk-lost-card-label { font-size: 9px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); }
+.sdk-lost-card-value { font-family: var(--font-display); font-size: 15px; font-weight: 700; line-height: 1; color: var(--foreground); }
+.sdk-lost-dots { display: flex; gap: 5px; }
+@media (prefers-reduced-motion: reduce) { .sdk-lost-panel, .sdk-lost-x { animation: none; } }
+
 /* Spelsidan är fast: ingen scroll */
 .sdk-fixed { position: fixed; inset: 0; height: 100dvh; min-height: 0; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; padding-left: max(6px, env(safe-area-inset-left)); padding-right: max(6px, env(safe-area-inset-right)); }
 .sdk-fixed .sdk-board { width: 100%; max-width: min(100%, max(200px, var(--board-px, calc(100dvh - 300px - var(--safe-top) - env(safe-area-inset-bottom))))); margin-inline: auto; }
