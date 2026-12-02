@@ -27,7 +27,7 @@ it('the monthly board names the highest level the player has finished, not the l
 it('a player whose finished games carry no known level gets no level', async () => {
   const id = randomUUID();
   await sql`insert into auth.users (id) values (${id})`;
-  await sql`insert into public.app_events (user_id, kind, platform, detail) values (${id}, 'local_game', 'android', ${{ phase: 'finish', gid: 'no-level', level: 'unknown' }})`;
+  await sql`insert into public.app_events (user_id, kind, platform, detail) values (${id}, 'local_game', 'android', ${sql.json({ phase: 'finish', gid: 'no-level', level: 'unknown' })})`;
   const [row] = await sql`select top_level, games from get_monthly_most_active(50) where user_id = ${id}`;
   expect(row['games']).toBe(1);
   expect(row['top_level']).toBeNull();
