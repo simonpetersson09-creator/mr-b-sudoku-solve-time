@@ -26,6 +26,10 @@ export const ja: Record<TranslationKey, string> = {
   playAgain: "もう一度プレイ",
 
   rulesTitle: "ルール",
+  rulesSubtitle: "Mr.B. Sudoku の遊び方",
+  rulesBasicsTitle: "基本ルール",
+  rulesToolsTitle: "ツール",
+  rulesSavingTitle: "保存",
 
   settingsTitle: "設定",
   yourName: "あなたの名前",

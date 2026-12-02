@@ -29,6 +29,10 @@ export const sv = {
 
   // Regler
   rulesTitle: "Regler",
+  rulesSubtitle: "Så här spelar du Mr.B. Sudoku",
+  rulesBasicsTitle: "Grundregler",
+  rulesToolsTitle: "Verktyg",
+  rulesSavingTitle: "Sparande",
 
   // Inställningar
   settingsTitle: "Inställningar",

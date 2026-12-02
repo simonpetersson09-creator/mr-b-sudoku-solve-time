@@ -26,6 +26,10 @@ export const ml: Record<TranslationKey, string> = {
   playAgain: "വീണ്ടും കളിക്കൂ",
 
   rulesTitle: "നിയമങ്ങൾ",
+  rulesSubtitle: "ഇങ്ങനെ Mr.B. Sudoku കളിക്കാം",
+  rulesBasicsTitle: "അടിസ്ഥാന നിയമങ്ങൾ",
+  rulesToolsTitle: "ഉപകരണങ്ങൾ",
+  rulesSavingTitle: "സേവ് ചെയ്യൽ",
 
   settingsTitle: "സെറ്റിംഗ്സ്",
   yourName: "നിന്റെ പേര്",

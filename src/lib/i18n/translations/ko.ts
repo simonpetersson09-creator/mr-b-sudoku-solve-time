@@ -26,6 +26,10 @@ export const ko: Record<TranslationKey, string> = {
   playAgain: "다시 플레이",
 
   rulesTitle: "규칙",
+  rulesSubtitle: "Mr.B. Sudoku 플레이 방법",
+  rulesBasicsTitle: "기본 규칙",
+  rulesToolsTitle: "도구",
+  rulesSavingTitle: "저장",
 
   settingsTitle: "설정",
   yourName: "이름",

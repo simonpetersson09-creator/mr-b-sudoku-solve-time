@@ -26,6 +26,10 @@ export const tr: Record<TranslationKey, string> = {
   playAgain: "Tekrar oyna",
 
   rulesTitle: "Kurallar",
+  rulesSubtitle: "Mr.B. Sudoku böyle oynanır",
+  rulesBasicsTitle: "Temel kurallar",
+  rulesToolsTitle: "Araçlar",
+  rulesSavingTitle: "Kaydetme",
 
   settingsTitle: "Ayarlar",
   yourName: "Adın",

@@ -26,6 +26,10 @@ export const ro: Record<TranslationKey, string> = {
   playAgain: "Joacă din nou",
 
   rulesTitle: "Reguli",
+  rulesSubtitle: "Așa se joacă Mr.B. Sudoku",
+  rulesBasicsTitle: "Reguli de bază",
+  rulesToolsTitle: "Instrumente",
+  rulesSavingTitle: "Salvare",
 
   settingsTitle: "Setări",
   yourName: "Numele tău",

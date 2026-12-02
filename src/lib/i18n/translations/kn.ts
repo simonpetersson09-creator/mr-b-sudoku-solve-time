@@ -26,6 +26,10 @@ export const kn: Record<TranslationKey, string> = {
   playAgain: "ಮತ್ತೆ ಆಡಿ",
 
   rulesTitle: "ನಿಯಮಗಳು",
+  rulesSubtitle: "Mr.B. Sudoku ಆಟವಾಡುವ ವಿಧಾನ",
+  rulesBasicsTitle: "ಮೂಲ ನಿಯಮಗಳು",
+  rulesToolsTitle: "ಸಾಧನಗಳು",
+  rulesSavingTitle: "ಉಳಿಸುವಿಕೆ",
 
   settingsTitle: "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
   yourName: "ನಿಮ್ಮ ಹೆಸರು",

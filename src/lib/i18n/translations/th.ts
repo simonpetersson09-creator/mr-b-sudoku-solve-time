@@ -26,6 +26,10 @@ export const th: Record<TranslationKey, string> = {
   playAgain: "เล่นอีกครั้ง",
 
   rulesTitle: "กติกา",
+  rulesSubtitle: "วิธีเล่น Mr.B. Sudoku",
+  rulesBasicsTitle: "กติกาพื้นฐาน",
+  rulesToolsTitle: "เครื่องมือ",
+  rulesSavingTitle: "การบันทึก",
 
   settingsTitle: "การตั้งค่า",
   yourName: "ชื่อของคุณ",

@@ -26,6 +26,10 @@ export const vi: Record<TranslationKey, string> = {
   playAgain: "Chơi lại",
 
   rulesTitle: "Luật chơi",
+  rulesSubtitle: "Cách chơi Mr.B. Sudoku",
+  rulesBasicsTitle: "Luật cơ bản",
+  rulesToolsTitle: "Công cụ",
+  rulesSavingTitle: "Lưu",
 
   settingsTitle: "Cài đặt",
   yourName: "Tên của bạn",

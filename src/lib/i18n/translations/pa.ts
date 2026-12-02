@@ -26,6 +26,10 @@ export const pa: Record<TranslationKey, string> = {
   playAgain: "ਫਿਰ ਖੇਡੋ",
 
   rulesTitle: "ਨਿਯਮ",
+  rulesSubtitle: "ਇਸ ਤਰ੍ਹਾਂ Mr.B. Sudoku ਖੇਡੋ",
+  rulesBasicsTitle: "ਮੁੱਢਲੇ ਨਿਯਮ",
+  rulesToolsTitle: "ਸਾਧਨ",
+  rulesSavingTitle: "ਸੰਭਾਲ",
 
   settingsTitle: "ਸੈਟਿੰਗਾਂ",
   yourName: "ਤੁਹਾਡਾ ਨਾਮ",

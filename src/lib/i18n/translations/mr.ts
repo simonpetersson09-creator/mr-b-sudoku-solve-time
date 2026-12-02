@@ -26,6 +26,10 @@ export const mr: Record<TranslationKey, string> = {
   playAgain: "पुन्हा खेळा",
 
   rulesTitle: "नियम",
+  rulesSubtitle: "या पद्धतीने Mr.B. Sudoku खेला",
+  rulesBasicsTitle: "मूलभूत नियम",
+  rulesToolsTitle: "साधने",
+  rulesSavingTitle: "जतन करणे",
 
   settingsTitle: "सेटिंग्ज",
   yourName: "तुमचे नाव",

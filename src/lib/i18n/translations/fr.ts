@@ -26,6 +26,10 @@ export const fr: Record<TranslationKey, string> = {
   playAgain: "Rejouer",
 
   rulesTitle: "Règles",
+  rulesSubtitle: "Voici comment jouer au Mr.B. Sudoku",
+  rulesBasicsTitle: "Règles de base",
+  rulesToolsTitle: "Outils",
+  rulesSavingTitle: "Sauvegarde",
 
   settingsTitle: "Réglages",
   yourName: "Ton nom",

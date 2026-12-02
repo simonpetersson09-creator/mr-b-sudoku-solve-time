@@ -26,6 +26,10 @@ export const te: Record<TranslationKey, string> = {
   playAgain: "మళ్లీ ఆడు",
 
   rulesTitle: "నియమాలు",
+  rulesSubtitle: "ఈ విధంగా Mr.B. Sudoku ఆడండి",
+  rulesBasicsTitle: "ప్రాథమిక నియమాలు",
+  rulesToolsTitle: "సాధనాలు",
+  rulesSavingTitle: "సేవ్ చేయడం",
 
   settingsTitle: "సెట్టింగ్స్",
   yourName: "నీ పేరు",

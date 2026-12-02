@@ -26,6 +26,10 @@ export const gu: Record<TranslationKey, string> = {
   playAgain: "ફરી રમો",
 
   rulesTitle: "નિયમો",
+  rulesSubtitle: "આ રીતે Mr.B. Sudoku ખેલો",
+  rulesBasicsTitle: "મૂળભૂત નિયમો",
+  rulesToolsTitle: "ટૂલ્સ",
+  rulesSavingTitle: "સંગ્રહ",
 
   settingsTitle: "સેટિંગ્સ",
   yourName: "તમારું નામ",

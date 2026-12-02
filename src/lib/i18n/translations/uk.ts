@@ -26,6 +26,10 @@ export const uk: Record<TranslationKey, string> = {
   playAgain: "Грати знову",
 
   rulesTitle: "Правила",
+  rulesSubtitle: "Як грати в Mr.B. Sudoku",
+  rulesBasicsTitle: "Основні правила",
+  rulesToolsTitle: "Інструменти",
+  rulesSavingTitle: "Збереження",
 
   settingsTitle: "Налаштування",
   yourName: "Твоє ім'я",

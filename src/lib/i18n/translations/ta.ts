@@ -26,6 +26,10 @@ export const ta: Record<TranslationKey, string> = {
   playAgain: "மீண்டும் விளையாடு",
 
   rulesTitle: "விதிகள்",
+  rulesSubtitle: "இப்படி Mr.B. Sudoku விளையாடுவது",
+  rulesBasicsTitle: "அடிப்படை விதிகள்",
+  rulesToolsTitle: "கருவிகள்",
+  rulesSavingTitle: "சேமித்தல்",
 
   settingsTitle: "அமைப்புகள்",
   yourName: "உன் பெயர்",
