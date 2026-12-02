@@ -133,11 +133,18 @@ function FriendsPage() {
               {friends.map((f) => {
                 const total = LEVELS.reduce((n, l) => n + (f.stats[l]?.p ?? 0), 0);
                 const expanded = open === f.id;
+                // Highest level the friend has finished at least once, with the best time there.
+                const top = [...LEVELS].reverse().find((l) => (f.stats[l]?.p ?? 0) > 0);
                 return (
                   <div key={f.id} className="border-t border-border/40 first:border-t-0">
                     <button type="button" onClick={() => setOpen(expanded ? null : f.id)} aria-expanded={expanded} className="flex w-full items-center gap-3 px-3 py-3 text-left">
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/15 font-display text-sm font-bold text-primary">{f.name.slice(0, 1).toUpperCase()}</span>
-                      <span className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">{f.name}</span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold text-foreground">{f.name}</span>
+                        <span className="block truncate text-[11px] text-muted-foreground">
+                          {top ? <>{t(LEVEL_KEY[top])} · <span className="font-display tabular-nums text-gold">{f.stats[top]?.b != null ? formatTime(f.stats[top]!.b!) : "–"}</span></> : "–"}
+                        </span>
+                      </span>
                       <span className="shrink-0 text-right">
                         <span className="block font-display text-base font-bold tabular-nums text-gold">{total.toLocaleString(lang)}</span>
                         <span className="block text-[9px] uppercase text-muted-foreground">{t("statPlayed")}</span>
