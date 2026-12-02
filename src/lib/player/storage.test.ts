@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { newGame, setValue, toggleNote, undo } from "@/lib/sudoku/engine";
 import { isUnlocked, emptyProgress } from './unlock';
-import { MAX_SAVED_GAMES, addResult, cleanStats, emptyStats, stockholmYear, listGames, loadAllTime, loadGame, loadStats, loadProgress, isValidSave, recordFinish, removeGame, saveGame, selectGame, startNewGame, loadSettings, saveSettings } from "./storage";
+import { MAX_SAVED_GAMES, addResult, cleanStats, emptyStats, stockholmYear, listGames, loadAllTime, loadGame, loadStats, loadProgress, isValidSave, recordFinish, removeGame, saveGame, selectGame, startNewGame, loadSettings, saveSettings, resetStats } from "./storage";
 
 const solved = (seed: number) => {
   let g = newGame("easy", seed, "s" + seed);
@@ -175,6 +175,21 @@ describe("statistics per level", () => {
     const yearly = cleanStats(loadStats(), stockholmYear() + 1);
     expect(yearly.easy.played).toBe(0);
     expect(loadAllTime().easy.played).toBe(2);
+  });
+});
+
+describe("reset statistics", () => {
+  it("clears yearly and all-time stats, keeps unlocked levels, and never recounts old games", () => {
+    localStorage.clear();
+    const g = solved(8);
+    for (let i = 0; i < 3; i++) recordFinish({ ...g, id: `reset-${i}` });
+    resetStats();
+    expect(loadStats().easy.played).toBe(0);
+    expect(loadAllTime().easy.played).toBe(0);
+    expect(loadAllTime().easy.bestMs).toBeFalsy();
+    expect(loadProgress().easy).toBe(3);
+    recordFinish({ ...g, id: "reset-0" });
+    expect(loadAllTime().easy.played).toBe(0);
   });
 });
 

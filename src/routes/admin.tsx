@@ -63,7 +63,7 @@ function AdminPage() {
     return () => { active.current = false; stop(); };
   }, [load]);
   return (
-    <main className="admin-screen min-h-screen max-h-screen overflow-y-auto overscroll-contain bg-background p-4 text-foreground md:p-8">
+    <main className="admin-screen min-h-screen max-h-screen overflow-y-auto overscroll-contain bg-background p-4 text-foreground md:p-8" style={{ paddingTop: "calc(16px + var(--safe-top))", paddingBottom: "calc(16px + env(safe-area-inset-bottom))" }}>
       <div className="w-full">
         {err && <><p role="alert" className="text-sm text-destructive">{t(err === "noAdmin" ? "noAdmin" : "genericError")}</p>{err === "noAdmin" && !getHubToken() && <Link to="/admin-login" className="home-action">{t("signIn")}</Link>}</>}
         {!d && !err && <p className="text-sm text-muted-foreground">{t("loading")}</p>}

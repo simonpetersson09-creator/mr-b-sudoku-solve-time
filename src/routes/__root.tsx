@@ -214,7 +214,7 @@ function RootComponent() {
       <SwipeBack />
       <Outlet />
       {stale && (
-        <div role="alert" className="fixed inset-x-0 top-0 z-50 flex items-center justify-center gap-3 bg-card/95 px-4 py-2 text-xs text-card-foreground shadow-md">
+        <div role="alert" className="fixed inset-x-0 top-0 z-50 flex items-center justify-center gap-3 bg-card/95 px-4 pb-2 pt-[calc(8px+var(--safe-top))] text-xs text-card-foreground shadow-md">
           <span className="truncate">{t("errorPageBody")}</span>
           <button onClick={() => window.location.replace("/")} className="shrink-0 rounded-full bg-gold px-3 py-1 font-semibold text-primary-foreground">
             {t("tryAgain")}

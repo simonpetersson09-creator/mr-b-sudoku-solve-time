@@ -23,7 +23,7 @@ function AdminLogin() {
   const [pin, setPin] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  return <div className="min-h-screen bg-background text-foreground flex items-center justify-center p-6">
+  return <div className="min-h-screen bg-background text-foreground flex items-center justify-center p-6" style={{ paddingTop: "calc(24px + var(--safe-top))", paddingBottom: "calc(24px + env(safe-area-inset-bottom))" }}>
     <form className="w-full max-w-sm space-y-3" onSubmit={async e => {
       e.preventDefault(); setBusy(true); setError("");
       try {
