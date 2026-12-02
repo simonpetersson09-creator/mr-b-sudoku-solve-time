@@ -33,3 +33,14 @@ export const previewMonthlyRows = [
   { user_id: "preview-wilma", display_name: "Wilma", avatar: "🐸", avatar_image: "", country: "SE", games: 9, games_24h: 0 },
   { user_id: "preview-hugo", display_name: "Hugo", avatar: "🐵", avatar_image: "", country: "SE", games: 6, games_24h: 2 },
 ] satisfies MonthlyPreviewRow[];
+
+/** Example friends for the preview only; never shown in the iPhone/Android apps. */
+export const previewFriends = {
+  code: "MRB7K2",
+  friends: [
+    { id: "00000000-0000-4000-8000-000000000001", name: "Elin", updatedAt: null, stats: { easy: { p: 24, b: 148_000 }, medium: { p: 15, b: 265_000 }, hard: { p: 9, b: 512_000 }, expert: { p: 4, b: 903_000 }, ultra: { p: 1, b: 1_420_000 }, impossible: { p: 0, b: null }, master: { p: 0, b: null } } },
+    { id: "00000000-0000-4000-8000-000000000002", name: "Oskar", updatedAt: null, stats: { easy: { p: 31, b: 132_000 }, medium: { p: 22, b: 241_000 }, hard: { p: 14, b: 455_000 }, expert: { p: 8, b: 811_000 }, ultra: { p: 5, b: 1_196_000 }, impossible: { p: 2, b: 2_050_000 }, master: { p: 1, b: 2_890_000 } } },
+    { id: "00000000-0000-4000-8000-000000000003", name: "Maja", updatedAt: null, stats: { easy: { p: 12, b: 175_000 }, medium: { p: 6, b: 318_000 }, hard: { p: 2, b: 640_000 }, expert: { p: 0, b: null }, ultra: { p: 0, b: null }, impossible: { p: 0, b: null }, master: { p: 0, b: null } } },
+    { id: "00000000-0000-4000-8000-000000000004", name: "Noah", updatedAt: null, stats: { easy: { p: 7, b: 201_000 }, medium: { p: 3, b: 356_000 }, hard: { p: 0, b: null }, expert: { p: 0, b: null }, ultra: { p: 0, b: null }, impossible: { p: 0, b: null }, master: { p: 0, b: null } } },
+  ],
+};

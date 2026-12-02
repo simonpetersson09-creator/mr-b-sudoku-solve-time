@@ -11,6 +11,8 @@ import { LEVEL_KEY, formatTime } from "@/lib/sudoku/format";
 import { loadAllTime } from "@/lib/player/storage";
 import { friendStatsFrom } from "@/lib/player/friends";
 import { errorMessage, useTranslation } from "@/lib/i18n";
+import { platform } from "@/lib/backend/telemetry";
+import { previewFriends, previewStatsEnabled } from "@/lib/player/stats-preview";
 
 export const Route = createFileRoute("/friends")({
   head: () => ({
@@ -52,6 +54,7 @@ function FriendsPage() {
   const apply = (s: State) => { setState(s); writePageCache(CACHE, s); };
 
   useEffect(() => {
+    if (previewStatsEnabled(import.meta.env.DEV, platform())) { setState(previewFriends); setLoading(false); return; }
     let alive = true;
     const cached = readPageCache<State>(CACHE);
     if (cached) { setState(cached); setLoading(false); }
