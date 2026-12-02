@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowLeft, Copy, KeyRound, UserPlus, Users, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, Copy, KeyRound, UserPlus, Users, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ensurePlayerSession } from "@/lib/auth/player";
@@ -149,6 +149,7 @@ function FriendsPage() {
                         <span className="block font-display text-base font-bold tabular-nums text-gold">{total.toLocaleString(lang)}</span>
                         <span className="block text-[9px] uppercase text-muted-foreground">{t("statPlayed")}</span>
                       </span>
+                      <ChevronDown size={18} aria-hidden="true" className={`shrink-0 text-muted-foreground transition-transform duration-200 ${expanded ? "rotate-180 text-gold" : ""}`} />
                     </button>
                     {expanded && (
                       <div className="px-3 pb-3">
