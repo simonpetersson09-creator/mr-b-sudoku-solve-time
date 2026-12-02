@@ -859,3 +859,215 @@ main[data-level="master"] .sdk-level-pill { background: color-mix(in oklab, var(
   .sdk-fixed .sdk-cell { font-size: 20px; }
   .sdk-fixed .sdk-notes span { font-size: 8px; }
 }
+
+/* Refined play screen: luminous teal, warm paper and the crowned Mr.B wordmark. */
+.sdk-fixed {
+  --sdk-focus: var(--game-success-light);
+  --sdk-panel: color-mix(in oklab, var(--card) 88%, transparent);
+  --sdk-panel-edge: color-mix(in oklab, var(--game-success-light) 34%, var(--border));
+  --sdk-entry: var(--board-ink);
+  --sdk-peer: color-mix(in oklab, var(--game-success-light) 13%, var(--board));
+  --sdk-same: color-mix(in oklab, var(--game-success-light) 27%, var(--board));
+  --sdk-selected: color-mix(in oklab, var(--game-success-light) 24%, var(--board));
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 28%, color-mix(in oklab, var(--game-success) 8%, transparent), transparent 52%),
+    var(--background);
+}
+.sdk-play-stack { position: relative; z-index: 1; }
+.sdk-play-ambience { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
+.sdk-play-ambience span {
+  position: absolute; left: -25%; bottom: -112px; width: 150%; height: 190px;
+  transform: rotate(-7deg); border-radius: 50% 50% 0 0;
+  border-top: 2px solid color-mix(in oklab, var(--game-success-light) 34%, transparent);
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in oklab, var(--game-success-light) 15%, transparent), transparent 64%);
+  filter: drop-shadow(0 -5px 12px color-mix(in oklab, var(--game-success) 25%, transparent));
+}
+.sdk-play-ambience span + span {
+  bottom: -132px; transform: rotate(8deg); opacity: .65;
+  border-top-color: color-mix(in oklab, var(--game-success-light) 22%, transparent);
+}
+.sdk-fixed .sdk-topbar {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center; gap: 8px; min-height: 60px; padding: 1px 4px 0;
+}
+.sdk-fixed .sdk-back {
+  justify-self: start; min-width: 0; max-width: 116px; min-height: 40px; padding: 0 13px;
+  gap: 7px; border-color: var(--sdk-panel-edge); background: var(--sdk-panel);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 5%, transparent);
+  font-size: 13px;
+}
+.sdk-back-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sdk-play-logo { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; }
+.sdk-play-logo > svg { width: 25px; height: 25px; margin-bottom: -1px; color: var(--game-gold); fill: color-mix(in oklab, var(--game-gold) 10%, transparent); stroke-width: 1.8; }
+.sdk-play-logo h1 {
+  color: var(--foreground); font-family: var(--font-display); font-size: 20px; font-weight: 700;
+  line-height: 1.1; letter-spacing: -.045em; white-space: nowrap;
+  text-shadow: 0 2px 10px color-mix(in oklab, var(--background) 80%, transparent);
+}
+.sdk-top-actions { display: flex; min-width: 0; align-items: center; justify-content: flex-end; gap: 8px; }
+.sdk-fixed .sdk-round-btn {
+  width: 40px; height: 40px; flex: 0 0 40px; justify-content: center; padding: 0;
+  border-color: color-mix(in oklab, var(--game-success-light) 48%, var(--border));
+  border-radius: 999px; background: var(--sdk-panel);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--game-success) 8%, transparent);
+}
+.sdk-fixed .sdk-round-btn svg { width: 19px; height: 19px; color: var(--game-success-light); }
+.sdk-fixed .sdk-round-btn[data-active="true"] { border-color: var(--game-gold); }
+.sdk-fixed .sdk-round-btn[data-active="true"] svg { color: var(--game-gold); }
+.sdk-fixed .sdk-round-end { border-color: color-mix(in oklab, var(--destructive) 48%, var(--border)); }
+.sdk-fixed .sdk-round-end svg { color: color-mix(in oklab, var(--destructive) 75%, var(--foreground)); }
+.sdk-fixed .sdk-board-column { padding-top: 8px; }
+.sdk-fixed .sdk-board-head {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px;
+  margin-bottom: 18px;
+}
+.sdk-fixed .sdk-level-pill {
+  justify-self: stretch; justify-content: center; gap: 10px; width: 100%; max-width: 140px; min-height: 44px;
+  padding: 0 13px; color: var(--level-accent); font-size: 13px; letter-spacing: 0; text-transform: none;
+  border-color: color-mix(in oklab, var(--level-accent) 48%, var(--border));
+  background: color-mix(in oklab, var(--level-accent) 10%, var(--sdk-panel));
+  box-shadow: 0 0 16px color-mix(in oklab, var(--level-accent) 9%, transparent);
+}
+.sdk-level-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sdk-level-pill > svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.sdk-time-pill {
+  display: flex; min-width: 0; min-height: 52px; align-items: center; justify-content: center; gap: 9px;
+  padding: 4px 14px; border: 1px solid var(--border); border-radius: 999px;
+  background: color-mix(in oklab, var(--card) 68%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+.sdk-time-pill > svg { width: 23px; height: 23px; flex: 0 0 auto; color: var(--game-gold); }
+.sdk-time-best { display: block; color: var(--muted-foreground); font-size: 10px; font-weight: 600; line-height: 1.1; white-space: nowrap; }
+.sdk-time-best strong { color: var(--foreground); font-weight: 600; }
+.sdk-fixed .sdk-board-time { margin-top: 2px; font-size: 23px; line-height: 1; letter-spacing: .01em; }
+.sdk-fixed .sdk-fel-pill {
+  justify-self: stretch; justify-content: center; width: 100%; max-width: 124px; min-height: 44px;
+  padding: 0 12px; gap: 9px; background: color-mix(in oklab, var(--card) 68%, transparent);
+}
+.sdk-fixed .sdk-fel-label { font-size: 12px; letter-spacing: 0; text-transform: none; }
+.sdk-fixed .sdk-fel-dots { gap: 6px; }
+.sdk-fixed .sdk-dot { width: 10px; height: 10px; }
+.sdk-fixed[data-level] .sdk-board {
+  border: 2px solid color-mix(in oklab, var(--game-success-light) 76%, var(--board-ink));
+  border-radius: 15px;
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--game-success-light) 24%, transparent),
+    0 0 22px color-mix(in oklab, var(--game-success-light) 28%, transparent),
+    0 12px 34px color-mix(in oklab, var(--background) 72%, transparent);
+}
+.sdk-fixed .sdk-cell { color: var(--sdk-entry); }
+.sdk-fixed .sdk-cell[data-peer="true"] { background: var(--sdk-peer); }
+.sdk-fixed .sdk-cell[data-same="true"] {
+  color: var(--sdk-given); background: var(--sdk-same);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--game-success) 42%, transparent);
+}
+.sdk-fixed .sdk-cell[data-selected="true"] {
+  z-index: 2; background: var(--sdk-selected); border-radius: 7px;
+  outline: 3px solid var(--game-success); outline-offset: -3px;
+  box-shadow: inset 0 0 12px color-mix(in oklab, var(--game-success-light) 18%, transparent);
+}
+.sdk-fixed .sdk-paused {
+  border: 2px solid color-mix(in oklab, var(--game-success-light) 65%, var(--border)); border-radius: 15px;
+  box-shadow: 0 0 22px color-mix(in oklab, var(--game-success-light) 20%, transparent);
+}
+.sdk-fixed .sdk-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
+.sdk-fixed .sdk-tool {
+  position: relative; min-width: 0; min-height: 72px; padding: 9px 3px 8px; gap: 5px;
+  overflow: visible; border: 1px solid var(--sdk-panel-edge); border-radius: 20px;
+  background: linear-gradient(160deg, color-mix(in oklab, var(--card) 90%, var(--foreground) 4%), var(--sdk-panel));
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 6%, transparent), 0 6px 16px color-mix(in oklab, var(--background) 45%, transparent);
+  color: var(--foreground); font-size: 11px; font-weight: 600; line-height: 1.1; text-align: center;
+}
+.sdk-fixed .sdk-tool svg { width: 25px; height: 25px; stroke-width: 1.7; }
+.sdk-fixed .sdk-tool:active { background: var(--secondary); }
+.sdk-fixed .sdk-tool[aria-pressed="true"] { color: var(--primary-foreground); background: var(--game-gold); border-color: var(--game-gold-light); }
+.sdk-fixed .sdk-tool-hint {
+  border-color: color-mix(in oklab, var(--game-success-light) 65%, var(--border));
+  background: linear-gradient(150deg, color-mix(in oklab, var(--game-success) 80%, var(--card)), color-mix(in oklab, var(--game-success) 48%, var(--card)));
+  box-shadow: 0 0 18px color-mix(in oklab, var(--game-success) 18%, transparent), inset 0 1px 0 color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+.sdk-fixed .sdk-tool .sdk-badge {
+  top: -7px; right: -4px; display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px;
+  border: 1px solid var(--game-gold-light); background: var(--game-gold); color: var(--primary-foreground);
+  font-size: 13px; font-weight: 800; line-height: 1; box-shadow: 0 3px 8px color-mix(in oklab, var(--background) 55%, transparent);
+}
+.sdk-fixed .sdk-tool .sdk-pips { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); gap: 2px; opacity: .75; }
+.sdk-fixed .sdk-tool .sdk-pip { width: 4px; height: 4px; border-width: 1px; }
+.sdk-fixed .sdk-pad { gap: 6px; margin-top: 20px; }
+.sdk-fixed .sdk-key {
+  position: relative; min-height: 58px; padding-bottom: 4px; border-color: color-mix(in oklab, var(--game-success-light) 58%, var(--border));
+  border-radius: 13px; background: linear-gradient(180deg, color-mix(in oklab, var(--card) 90%, var(--game-success) 10%), var(--sdk-panel));
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 6%, transparent), 0 0 10px color-mix(in oklab, var(--game-success) 7%, transparent);
+  color: var(--foreground); font-size: 29px;
+}
+.sdk-fixed .sdk-key small { position: absolute; right: 5px; bottom: 3px; color: var(--muted-foreground); font-size: 8px; line-height: 1; }
+.sdk-fixed .sdk-key[data-done="true"] { border-color: var(--border); background: var(--card); }
+.sdk-fixed .sdk-key[data-notes="true"] { color: var(--foreground); }
+.sdk-fixed .sdk-board[data-dark="true"] {
+  --sdk-entry: var(--board-ink);
+  --sdk-peer: color-mix(in oklab, var(--game-success) 22%, var(--board));
+  --sdk-same: color-mix(in oklab, var(--game-success) 40%, var(--board));
+  --sdk-selected: color-mix(in oklab, var(--game-success) 42%, var(--board));
+}
+@media (max-width: 380px) {
+  .sdk-fixed .sdk-topbar { gap: 5px; }
+  .sdk-fixed .sdk-back { max-width: 94px; padding-inline: 10px; font-size: 12px; }
+  .sdk-play-logo h1 { font-size: 17px; }
+  .sdk-play-logo > svg { width: 22px; height: 22px; }
+  .sdk-top-actions { gap: 5px; }
+  .sdk-fixed .sdk-round-btn { width: 36px; height: 36px; flex-basis: 36px; }
+  .sdk-fixed .sdk-board-head { gap: 5px; }
+  .sdk-fixed .sdk-level-pill { min-height: 40px; padding-inline: 9px; gap: 6px; font-size: 11px; }
+  .sdk-time-pill { min-height: 47px; padding-inline: 10px; gap: 6px; }
+  .sdk-time-pill > svg { width: 19px; height: 19px; }
+  .sdk-time-best { font-size: 9px; }
+  .sdk-fixed .sdk-board-time { font-size: 20px; }
+  .sdk-fixed .sdk-fel-pill { min-height: 40px; padding-inline: 8px; gap: 6px; }
+  .sdk-fixed .sdk-fel-label { font-size: 11px; }
+  .sdk-fixed .sdk-fel-dots { gap: 4px; }
+  .sdk-fixed .sdk-dot { width: 8px; height: 8px; }
+  .sdk-fixed .sdk-tools { gap: 6px; }
+  .sdk-fixed .sdk-tool { min-height: 66px; border-radius: 17px; font-size: 10px; }
+  .sdk-fixed .sdk-tool svg { width: 22px; height: 22px; }
+  .sdk-fixed .sdk-pad { gap: 4px; }
+  .sdk-fixed .sdk-key { min-height: 52px; font-size: 26px; }
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  .sdk-fixed .sdk-topbar { min-height: 48px; }
+  .sdk-play-logo > svg { width: 19px; height: 19px; }
+  .sdk-play-logo h1 { font-size: 17px; }
+  .sdk-fixed .sdk-back, .sdk-fixed .sdk-round-btn { min-height: 34px; height: 34px; }
+  .sdk-fixed .sdk-round-btn { width: 34px; flex-basis: 34px; }
+  .sdk-fixed .sdk-board-column { padding-top: 2px; }
+  .sdk-fixed .sdk-board-head { margin-bottom: 10px; }
+  .sdk-fixed .sdk-level-pill, .sdk-fixed .sdk-fel-pill { min-height: 36px; }
+  .sdk-time-pill { min-height: 42px; }
+  .sdk-fixed .sdk-tools { margin-top: 10px; }
+  .sdk-fixed .sdk-tool { min-height: 58px; padding-block: 6px; gap: 2px; }
+  .sdk-fixed .sdk-tool svg { width: 20px; height: 20px; }
+  .sdk-fixed .sdk-pad { margin-top: 10px; }
+  .sdk-fixed .sdk-key { min-height: 44px; font-size: 24px; }
+  .sdk-fixed .sdk-hint-tip { height: 22px; min-height: 22px; }
+}
+@media (min-width: 900px) and (min-height: 601px) and (orientation: landscape) {
+  .sdk-fixed .sdk-play-stack { grid-template-rows: 60px minmax(0, 1fr); }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .sdk-fixed .sdk-play-stack { grid-template-rows: 48px minmax(0, 1fr); }
+  .sdk-fixed .sdk-topbar { min-height: 46px; }
+  .sdk-play-logo { flex-direction: row; gap: 7px; }
+  .sdk-play-logo > svg { width: 19px; height: 19px; margin: 0; }
+  .sdk-play-logo h1 { font-size: 17px; }
+  .sdk-fixed .sdk-board-column { padding-top: 0; }
+  .sdk-fixed .sdk-board-head { margin-bottom: 6px; }
+  .sdk-fixed .sdk-level-pill, .sdk-fixed .sdk-fel-pill { min-height: 34px; }
+  .sdk-time-pill { min-height: 38px; padding-block: 2px; }
+  .sdk-fixed .sdk-board-time { font-size: 18px; }
+  .sdk-time-best { font-size: 8px; }
+  .sdk-fixed .sdk-tools { margin-top: 0; }
+  .sdk-fixed .sdk-tool { min-height: 54px; padding-block: 5px; gap: 2px; }
+  .sdk-fixed .sdk-tool svg { width: 19px; height: 19px; }
+  .sdk-fixed .sdk-pad { margin-top: 0; }
+  .sdk-fixed .sdk-key { min-height: 42px; font-size: 23px; }
+}

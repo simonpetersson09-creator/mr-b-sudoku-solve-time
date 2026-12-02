@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Check, CircleX, Eraser, Lightbulb, Pause, Pencil, Play, Undo2 } from "lucide-react";
+import { ArrowLeft, BarChart3, Check, CircleX, Crown, Eraser, Lightbulb, Pause, Pencil, Play, Trophy, Undo2 } from "lucide-react";
 import { getRewardedState, preloadInterstitial, preloadRewarded, showOptionalRewarded, subscribeRewardedState } from "@/lib/ads/admob";
 import { createHintReward } from "@/lib/ads/hint-reward";
 import { Button } from "@/components/ui/button";
@@ -293,10 +293,8 @@ export function PlayPage() {
       raf = requestAnimationFrame(() => {
         const board = col.querySelector<HTMLElement>(".sdk-board, .sdk-paused");
         const header = col.querySelector<HTMLElement>(".sdk-board-head");
-        const best = col.firstElementChild as HTMLElement | null;
-        if (!board || !header || !best) return;
-        const overhead = best.getBoundingClientRect().height + header.getBoundingClientRect().height
-          + parseFloat(getComputedStyle(header).marginBottom) + parseFloat(getComputedStyle(best).marginBottom);
+        if (!board || !header) return;
+        const overhead = header.getBoundingClientRect().height + parseFloat(getComputedStyle(header).marginBottom);
         const size = Math.max(0, Math.min(col.clientWidth, col.clientHeight - overhead - 6));
         col.style.setProperty("--board-px", `${Math.floor(size)}px`);
       });
@@ -372,28 +370,38 @@ export function PlayPage() {
 
   return (
     <main ref={fitMainRef} className="app-screen sdk-fixed flex flex-col" data-level={state.level} style={{ paddingTop: "calc(4px + var(--safe-top))", paddingBottom: "calc(20px + env(safe-area-inset-bottom))" }}>
+      <div className="sdk-play-ambience" aria-hidden="true"><span /><span /></div>
       <div className="sdk-play-stack mx-auto flex min-h-0 w-full max-w-md flex-1 flex-col gap-1">
-        <div className="sdk-topbar flex items-center gap-2">
+        <div className="sdk-topbar">
           <button onClick={() => { stopClock(); void navigate({ to: "/" }); }} aria-label={t("back")} className="sdk-back">
-            <ArrowLeft className="h-4 w-4" /><span>{t("back")}</span>
+            <ArrowLeft className="h-4 w-4 shrink-0" /><span className="sdk-back-label">{t("back")}</span>
           </button>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="sdk-play-logo">
+            <Crown aria-hidden="true" />
+            <h1>Mr.B. Sudoku</h1>
+          </div>
+          <div className="sdk-top-actions">
             <button onClick={() => { if (paused) resumePlay(); else { stopClock(); setPaused(true); } }} disabled={state.finished || adBusy} aria-label={paused ? t("resume") : t("pause")} className="sdk-round-btn" data-active={paused}>
-              {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}<span>{paused ? t("resume") : t("pause")}</span>
+              {paused ? <Play /> : <Pause />}
             </button>
             <button onClick={() => { stopClock(); setConfirmEnd(true); }} disabled={state.finished || adBusy} aria-label={t("endGame")} className="sdk-round-btn sdk-round-end">
-              <CircleX className="h-4 w-4" /><span>{t("endGame")}</span>
+              <CircleX />
             </button>
           </div>
         </div>
 
         <div ref={fitColRef} className="sdk-board-column flex min-h-0 flex-1 flex-col justify-center gap-0">
-        <p className="mb-0.5 text-center text-[11px] leading-none text-muted-foreground">
-          {t("statBestTime")}: <span className="font-display font-bold tabular-nums text-gold">{bestMs != null ? formatTime(bestMs) : "–"}</span>
-        </p>
         <div className="sdk-board-head">
-          <span className="sdk-level-pill" aria-label={`${t("level")}: ${t(LEVEL_KEY[state.level])}`}>{t(LEVEL_KEY[state.level])}</span>
-          <p className="sdk-board-time" aria-label={t("time")}>{formatTime(state.elapsedMs)}</p>
+          <span className="sdk-level-pill" aria-label={`${t("level")}: ${t(LEVEL_KEY[state.level])}`}>
+            <span className="sdk-level-name">{t(LEVEL_KEY[state.level])}</span><BarChart3 aria-hidden="true" />
+          </span>
+          <div className="sdk-time-pill">
+            <Trophy aria-hidden="true" />
+            <div>
+              <span className="sdk-time-best">{t("statBestTime")}: <strong>{bestMs != null ? formatTime(bestMs) : "–"}</strong></span>
+              <p className="sdk-board-time" aria-label={t("time")}>{formatTime(state.elapsedMs)}</p>
+            </div>
+          </div>
           <span className="sdk-fel-pill" data-bad={state.mistakes > 0} aria-label={`${t("mistakes")}: ${state.mistakes}/${MAX_MISTAKES}`}>
             <span className="sdk-fel-label">{t("mistakes")}</span>
             <span className="sdk-fel-dots">{Array.from({ length: MAX_MISTAKES }, (_, k) => <span key={k} className="sdk-dot" data-on={k < state.mistakes} />)}</span>
@@ -436,7 +444,7 @@ export function PlayPage() {
           <button className="sdk-tool" onClick={() => { setHintInfo(null); setSameDigit(null); act(undo); }} disabled={paused || !state.history.length || state.undosLeft <= 0} aria-label={`${t("undo")}: ${state.undosLeft}/${MAX_UNDOS}`}><Undo2 className="h-5 w-5" />{t("undo")}<span className="sdk-pips" aria-hidden="true">{Array.from({ length: MAX_UNDOS }, (_, i) => <span key={i} className="sdk-pip" data-on={i < state.undosLeft} />)}</span></button>
           <button className="sdk-tool" onClick={() => selected != null && act((s) => erase(s, selected))} disabled={paused}><Eraser className="h-5 w-5" />{t("eraseNotes")}</button>
           <button className="sdk-tool" aria-pressed={notesMode} onClick={() => setNotesMode((n) => !n)} disabled={paused}><Pencil className="h-5 w-5" />{t("notes")}</button>
-          <button className="sdk-tool relative" onClick={() => { if (!hintInFlight.current && !adBusy && explainHint(state, selected)) { stopClock(); setHintOffer(true); } }} disabled={paused || adBusy || state.finished || lost || state.hints >= MAX_HINTS} aria-label={`${t("hint")}: ${MAX_HINTS - state.hints}/${MAX_HINTS}`}><Lightbulb className="h-5 w-5" />{t("hint")}<span className="sdk-pips" aria-hidden="true">{Array.from({ length: MAX_HINTS }, (_, i) => <span key={i} className="sdk-pip" data-on={i < MAX_HINTS - state.hints} />)}</span></button>
+          <button className="sdk-tool sdk-tool-hint relative" onClick={() => { if (!hintInFlight.current && !adBusy && explainHint(state, selected)) { stopClock(); setHintOffer(true); } }} disabled={paused || adBusy || state.finished || lost || state.hints >= MAX_HINTS} aria-label={`${t("hint")}: ${MAX_HINTS - state.hints}/${MAX_HINTS}`}><Lightbulb className="h-5 w-5" />{t("hint")}<span className="sdk-badge" aria-hidden="true">{MAX_HINTS - state.hints}</span></button>
         </div>
 
         <div className="sdk-pad">

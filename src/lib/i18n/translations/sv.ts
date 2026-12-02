@@ -158,7 +158,7 @@ export const sv = {
   tapToResume: "Tryck för att fortsätta",
   board: "Sudokubräde",
   cellLabel: "Rad {row}, kolumn {col}",
-  eraseNotes: "Radera anteckning",
+  eraseNotes: "Radera",
   notes: "Anteckningar",
   hint: "Ledtråd",  
   hintAdOffer: "Se en annons för att få en ledtråd",
