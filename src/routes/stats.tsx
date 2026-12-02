@@ -7,7 +7,8 @@ import { readPageCache, writePageCache } from "@/lib/page-cache";
 import { LEVELS } from "@/lib/sudoku/engine";
 import { LEVEL_KEY, formatTime } from "@/lib/sudoku/format";
 import { loadAllTime, loadProgress, type AllTimeStats } from "@/lib/player/storage";
-import { highestUnlocked, type Progress } from "@/lib/player/unlock";
+import { type Progress } from "@/lib/player/unlock";
+import { bestTimeOnCurrentLevel, currentLevel } from "@/lib/player/summary";
 import { useTranslation } from "@/lib/i18n";
 import { reportAppEvent } from "@/lib/backend/report";
 import { platform } from "@/lib/backend/telemetry";
@@ -87,8 +88,8 @@ type Board = Awaited<ReturnType<typeof getMonthlyMostActive>>;
 function Summary({ s, progress }: { s: AllTimeStats; progress: Progress }) {
   const { t, lang } = useTranslation();
   const total = LEVELS.reduce((n, l) => n + s[l].played, 0);
-  const best = LEVELS.map((l) => s[l].bestMs).filter((v): v is number => v != null).sort((a, b) => a - b)[0];
-  const now = highestUnlocked(progress);
+  const now = currentLevel(progress);
+  const best = bestTimeOnCurrentLevel(s, progress);
   return (
     <section className="mb-1 grid grid-cols-3 gap-1.5">
       <div className="rounded-2xl border border-border/40 bg-secondary/50 px-2 py-2 text-center">
