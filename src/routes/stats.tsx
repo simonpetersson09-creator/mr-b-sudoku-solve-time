@@ -4,8 +4,6 @@ import { ArrowLeft, BarChart3, Flame } from "lucide-react";
 import { supabase } from "@/lib/auth/client";
 import { getMonthlyMostActive } from "@/lib/backend/online.functions";
 import { readPageCache, writePageCache } from "@/lib/page-cache";
-import { flag } from "@/lib/backend/profile-options";
-import { PlayerAvatar } from "@/components/app/PlayerAvatar";
 import { LEVELS } from "@/lib/sudoku/engine";
 import { LEVEL_KEY, formatTime } from "@/lib/sudoku/format";
 import { loadAllTime, type AllTimeStats } from "@/lib/player/storage";
@@ -120,8 +118,7 @@ function MonthlyMostActive() {
             <span className="w-7 shrink-0 text-center font-display font-bold tabular-nums text-muted-foreground">
               {i < 3 ? <span className="text-2xl" aria-hidden="true">{["🥇", "🥈", "🥉"][i]}</span> : i + 1}
             </span>
-            <PlayerAvatar emoji={p.avatar} image={p.avatar_image} className="h-7 w-7 bg-secondary text-sm" />
-            <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{p.display_name} {flag(p.country)}</p></div>
+            <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{p.display_name}</p></div>
             <p className="w-14 shrink-0 text-right font-display text-base font-bold tabular-nums text-gold">{p.games_24h ? `+ ${p.games_24h.toLocaleString(lang)}` : "—"}</p>
             <p className="w-12 shrink-0 text-right font-display text-lg font-bold tabular-nums text-primary">{p.games.toLocaleString(lang)}</p>
           </div>
