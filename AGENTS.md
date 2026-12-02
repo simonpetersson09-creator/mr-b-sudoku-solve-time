@@ -57,3 +57,4 @@
 - Multi-key saves/results use a durable intent journal to prevent partial-write recounts.
 - Admin events use ID keysets/ceiling; unavailable installation/version metrics stay unknown.
 - Native activity uses pause/resume; background network recovery cannot resume it.
+- Native version checks read current Gradle/Xcode values (`scripts/native-version.mjs`): valid semver/build numbers, Debug=Release, same marketing version on both platforms; never hardcode release numbers.

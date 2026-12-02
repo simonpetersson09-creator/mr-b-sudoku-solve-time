@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { readNativeVersions } from "./native-version.mjs";
 const [action = "verify", platform] = process.argv.slice(2);
 const sourceOnly = process.argv.includes("--source-only");
 function run(command, args, cwd) {
@@ -56,7 +57,7 @@ try {
       }
     }
     if (!config.includes('appId: "se.shiningdays.mrbsudoku"') || !gradle.includes('applicationId "se.shiningdays.mrbsudoku"') || (ios.match(/PRODUCT_BUNDLE_IDENTIFIER = se\.shiningdays\.mrbsudoku;/g) || []).length !== 2) throw new Error("Mr.B. Sudoku app identity missing");
-    if (!gradle.includes('versionCode 1') || !gradle.includes('versionName "1.0.0"') || (ios.match(/CURRENT_PROJECT_VERSION = 2;/g) || []).length !== 2 || (ios.match(/MARKETING_VERSION = 1.0.0;/g) || []).length !== 2) throw new Error("Expected Android 1.0.0 (1) and iOS 1.0.0 (build 2)");
+    const nativeVersions = readNativeVersions(gradle, ios);
     if (!spm.includes('exact: "8.6.0"')) throw new Error("iOS Capacitor package version differs");
     for (const path of sourceOnly ? [] : ["android/app/src/main/assets", "ios/App/App"]) {
       requireFiles([`${path}/public/index.html`, `${path}/capacitor.config.json`]);
@@ -78,7 +79,7 @@ try {
     for (const file of ["capacitor.config.ts", "android/app/build.gradle", "ios/App/App.xcodeproj/project.pbxproj"]) {
       if (/ixzqnmocplgbsawuufsm|sb_secret_|SERVICE_ROLE_KEY/.test(readFileSync(file, "utf8"))) throw new Error("Forbidden production configuration");
     }
-    console.log("Required native files, Capacitor 8.6.0 plugins, app version 1.0.0 (1), app identity, empty Apple team, language declarations and no push verified. No signing credentials; this is not a native compilation.");
+    console.log(`Required native files, Capacitor 8.6.0 plugins, app version ${nativeVersions}, app identity, empty Apple team, language declarations and no push verified. No signing credentials; this is not a native compilation.`);
     console.log(sourceOnly ? "Source-only: packaged assets and platform sync are NOT verified." : "Synced local package and bundled resources verified.");
     console.log("Mac/Xcode available:", existsSync("/Applications/Xcode.app"), "Android SDK configured:", !!(process.env.ANDROID_HOME || process.env.ANDROID_SDK_ROOT));
   } else if (["sync", "open", "build"].includes(action) && ["ios", "android"].includes(platform)) {
