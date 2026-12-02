@@ -12,6 +12,7 @@ import { loadAllTime, type AllTimeStats } from "@/lib/player/storage";
 import { useTranslation } from "@/lib/i18n";
 import { reportAppEvent } from "@/lib/backend/report";
 import { platform } from "@/lib/backend/telemetry";
+import { previewAllTimeStats, previewMonthlyRows, previewStatsEnabled } from "@/lib/player/stats-preview";
 
 export const Route = createFileRoute("/stats")({
   head: () => ({
@@ -31,7 +32,8 @@ function StatsPage() {
   const { t } = useTranslation();
   const [s, setS] = useState<AllTimeStats | null>(null);
   useEffect(() => {
-    setS(loadAllTime());
+    const showPreviewExamples = previewStatsEnabled(import.meta.env.DEV, platform());
+    setS(showPreviewExamples ? previewAllTimeStats : loadAllTime());
     if (platform() !== "web") reportAppEvent("stats_opened");
   }, []);
   return (
@@ -74,6 +76,12 @@ function MonthlyMostActive() {
   const [board, setBoard] = useState<Board | null>(null);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
+    const showPreviewExamples = previewStatsEnabled(import.meta.env.DEV, platform());
+    if (showPreviewExamples) {
+      setBoard({ me: "preview-noah", rows: previewMonthlyRows });
+      setLoading(false);
+      return;
+    }
     let alive = true;
     const cached = readPageCache<Board>("stats-monthly");
     if (cached) { setBoard(cached); setLoading(false); }

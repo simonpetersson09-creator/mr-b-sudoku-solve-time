@@ -1,5 +1,9 @@
 # Roadmap: Mr.B. Sudoku
 
+## Testexempel i statistikvyn (2026-12-02)
+- [x] Visa exempelstatistik och åtta testnamn i Månadens flitigaste endast i webbförhandsvisningen.
+- [x] Verifiera mobilvyn och att produktion/native samt riktiga resultat inte påverkas.
+
 ## Xcode CAPBridgedPlugin-kompilering (2026-11-26)
 - [x] Capacitor 8.6.0:s obligatoriska identifier tillagd; regressionstester täcker identifier, jsName och pluginMethods samt metodregistrering och implementation.
 - [x] iOS-synk, native-kontroll, verklig iOS-paketkontroll och 502 ordinära tester godkända; inga andra appägda CAPBridgedPlugin-klasser finns.
