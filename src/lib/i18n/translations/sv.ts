@@ -179,6 +179,26 @@ export const sv = {
   gameOverBody: "Du gjorde {n} fel. Försök igen!",
   endGame: "Avsluta spel",
   endGameBody: "Spelet raderas och räknas inte i statistiken.",
+  // Vänner
+  friends: "Vänner",
+  friendsTitle: "Vänner",
+  friendsSubtitle: "Jämför spelade Sudoku och bästa tid per nivå",
+  friendsMyCode: "Din vänkod",
+  friendsCopy: "Kopiera",
+  friendsCopied: "Koden är kopierad",
+  friendsShareHint: "Ge koden till en vän så kan ni se varandras statistik",
+  friendsAddTitle: "Lägg till vän",
+  friendsCodePlaceholder: "Vänkod",
+  friendsAdd: "Lägg till",
+  friendsAdded: "Vännen är tillagd",
+  friendsListTitle: "Dina vänner",
+  friendsEmpty: "Inga vänner än. Lägg till en med kod ovan.",
+  friendsOffline: "Kunde inte hämta vänner. Kontrollera anslutningen.",
+  friendsRemove: "Ta bort vän",
+  errFriendNotFound: "Ingen spelare har den koden",
+  errFriendSelf: "Det är din egen kod",
+  errFriendLimit: "Max 50 vänner",
+  errFriendRateLimited: "För många försök. Vänta en stund.",
 };
 
 export type TranslationKey = keyof typeof sv;

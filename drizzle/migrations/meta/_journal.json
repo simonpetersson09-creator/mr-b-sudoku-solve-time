@@ -64,6 +64,13 @@
       "when": 1794398640600,
       "tag": "0008_profile_field_limits_and_server_timestamps",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796220541949,
+      "tag": "0009_friends",
+      "breakpoints": true
     }
   ]
 }

@@ -52,6 +52,14 @@ export const Route = createFileRoute("/api/public/native")({ server: { handlers:
           if (error) throw new Error("err:bad_action");
           return reply({ me: context.userId, rows: data ?? [] });
         }
+        case "getFriends": case "addFriend": case "removeFriend": case "syncFriendStats": {
+          const fa = await import("@/lib/backend/friends-actions");
+          const fi = await import("@/lib/backend/friends-inputs");
+          if (body.operation === "getFriends") return reply(await fa.getFriendsAction({ context }));
+          if (body.operation === "addFriend") return reply(await fa.addFriendAction({ data: fi.addFriendInput(body.data as { code: string }), context }));
+          if (body.operation === "removeFriend") return reply(await fa.removeFriendAction({ data: fi.removeFriendInput(body.data as { friendId: string }), context }));
+          return reply(await fa.syncFriendStatsAction({ data: fi.syncFriendStatsInput(body.data as { stats: unknown }), context }));
+        }
         default: return reply({ error: "err:bad_action" }, 400);
       }
     } catch (error) {

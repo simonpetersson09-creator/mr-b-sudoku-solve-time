@@ -20,6 +20,7 @@ export type Database = {
           device_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_id?: string | null
@@ -42,6 +43,7 @@ export type Database = {
           platform: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           detail?: Json | null
@@ -62,6 +64,94 @@ export type Database = {
         }
         Relationships: []
       }
+      friend_codes: {
+        Row: {
+          code: string
+          created_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "friend_codes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      friend_stats: {
+        Row: {
+          stats: NonNullable<Json>
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          stats?: NonNullable<Json>
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          stats?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "friend_stats_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      friendships: {
+        Row: {
+          created_at: string
+          friend_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          friend_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          friend_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "friendships_friend_id_fkey"
+            columns: ["friend_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "friendships_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar: string
@@ -72,6 +162,7 @@ export type Database = {
           id: string
           last_seen: string
         }
+        ComputedFields: never
         Insert: {
           avatar?: string
           avatar_image?: string | null
@@ -98,6 +189,7 @@ export type Database = {
           key: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           hits?: number
           key: string
@@ -116,6 +208,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -133,6 +226,19 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      friends_add: { Args: { _code: string }; Returns: string }
+      friends_list: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          display_name: string
+          friend_id: string
+          stats: Json
+          updated_at: string
+        }[]
+      }
+      friends_my_code: { Args: Record<PropertyKey, never>; Returns: string }
+      friends_remove: { Args: { _friend: string }; Returns: undefined }
+      friends_sync_stats: { Args: { _stats: Json }; Returns: undefined }
       get_monthly_most_active: {
         Args: { _limit?: number }
         Returns: {
@@ -170,7 +276,7 @@ export type Database = {
         Args: { _key: string; _window_seconds: number }
         Returns: number
       }
-      unique_default_name: { Args: never; Returns: string }
+      unique_default_name: { Args: Record<PropertyKey, never>; Returns: string }
     }
     Enums: {
       app_role: "admin" | "user"

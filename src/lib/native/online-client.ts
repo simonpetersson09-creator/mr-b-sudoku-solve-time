@@ -2,8 +2,9 @@ import { ensurePlayerSession } from "@/lib/auth/player";
 import { nativeOnlineOrigin } from "./origin";
 import type * as ServerFunctions from "@/lib/backend/online.functions";
 import type * as HubFunctions from "@/lib/backend/hub.functions";
+import type * as FriendsFunctions from "@/lib/backend/friends.functions";
 
-type Functions = typeof ServerFunctions & typeof HubFunctions;
+type Functions = typeof ServerFunctions & typeof HubFunctions & typeof FriendsFunctions;
 type Operation = keyof Functions;
 const NATIVE_REQUEST_TIMEOUT_MS = 20_000;
 
@@ -52,3 +53,7 @@ export const adminOverview = () => request("adminOverview");
 export const hubAdminOverview = (options: Parameters<Functions["hubAdminOverview"]>[0]) => request("hubAdminOverview", options?.data);
 export const adminAdDiagnostics = () => request("adminAdDiagnostics");
 export const getMonthlyMostActive = () => request("getMonthlyMostActive");
+export const getFriends = () => request("getFriends");
+export const addFriend = (options: Parameters<Functions["addFriend"]>[0]) => request("addFriend", options.data);
+export const removeFriend = (options: Parameters<Functions["removeFriend"]>[0]) => request("removeFriend", options.data);
+export const syncFriendStats = (options: Parameters<Functions["syncFriendStats"]>[0]) => request("syncFriendStats", options.data);

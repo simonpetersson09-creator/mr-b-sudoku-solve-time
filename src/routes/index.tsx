@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { BarChart3, BookOpen, Globe, Play, Settings } from "lucide-react";
+import { BarChart3, BookOpen, Globe, Play, Settings, Users } from "lucide-react";
 import { type Level } from "@/lib/sudoku/engine";
 import { createGame, prepareGame } from "@/lib/sudoku/generation";
 import { LEVEL_KEY, formatTime } from "@/lib/sudoku/format";
@@ -176,6 +176,10 @@ function HomePage() {
         <Link to="/settings" className="home-round-item">
           <span className="home-round-action"><Settings className="h-4 w-4 sm:h-5 sm:w-5" /></span>
           <span className="home-round-label">{t("settings")}</span>
+        </Link>
+        <Link to="/friends" className="home-round-item">
+          <span className="home-round-action"><Users className="h-4 w-4 sm:h-5 sm:w-5" /></span>
+          <span className="home-round-label">{t("friends")}</span>
         </Link>
         <Link to="/rules" className="home-round-item">
           <span className="home-round-action"><BookOpen className="h-4 w-4 sm:h-5 sm:w-5" /></span>
